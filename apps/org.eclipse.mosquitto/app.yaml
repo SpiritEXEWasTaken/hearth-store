@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: org.eclipse.mosquitto
+name: Mosquitto (MQTT)
+summary: A small MQTT message broker for smart home devices
+description: |
+  Many smart home devices and bridges send their messages through an MQTT broker. Mosquitto is a
+  small, widely used one. Hearth sets it up with a password, so only your devices can use it.
+category: home
+tags: [mqtt, broker, smart home]
+upstream:
+  website: https://mosquitto.org
+  source: https://github.com/eclipse-mosquitto/mosquitto
+  docs: https://hub.docker.com/_/eclipse-mosquitto
+license: EPL-2.0 OR BSD-3-Clause
+icon: icon.svg
+app_name: mosquitto
+requirements: {ram_mb: 16, data_mb: 50, architectures: [amd64, arm64]}
+ports:
+  - {env: MQTT_PORT, port: 1883, label: MQTT}
+env:
+  MQTT_USER: {value: hearth}
+  MQTT_PASSWORD: {generate: password, show_as: "MQTT password (user: hearth)"}
+data_dirs:
+  - {path: data}
+after_install:
+  - "In Home Assistant, add the MQTT integration: broker localhost, user hearth, and the password under Show sign-in details."

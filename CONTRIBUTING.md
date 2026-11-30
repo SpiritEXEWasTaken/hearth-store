@@ -30,7 +30,7 @@ hearth-store combos . --out /tmp/combos && for d in /tmp/combos/*/; do (cd "$d" 
 - **Requirements are honest:** `ram_mb` (to run at all), `data_mb` (its own data, not your media),
   `architectures` (CI checks them), `gpu`, `host_network`, and `web.https` (`required` makes Hearth turn HTTPS on).
 - **notice** for what's *not* included ("No movies, TV shows or music are provided").
-- **Screenshots**: at least one; `source: own`, or the upstream URL plus its `license`.
+- **Screenshots**: at least one when the app has a web page; `source: own`, or the upstream URL plus its `license`.
 
 ## Install options
 
@@ -44,3 +44,9 @@ hearth-store combos . --out /tmp/combos && for d in /tmp/combos/*/; do (cd "$d" 
 
 Variants are compose override files. Lists are joined, `environment`/`labels` merge by key, `volumes`/`devices`
 by container path, and `x-remove-services: [name]` drops a service (e.g. Immich without machine learning).
+
+## Add-ons, labels, other builds
+
+- `addons: [{entry, reason, default}]`: other entries offered with this app. Each stays its own entry and app.
+- `fields: {VARIABLE: {label, help}}`: plain-language labels on the Easy Config form.
+- `also_images: [image]`: older or third-party builds of the same app, so installed copies are recognised.

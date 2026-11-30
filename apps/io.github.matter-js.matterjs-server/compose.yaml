@@ -1,0 +1,11 @@
+services:
+  matter-server:
+    image: ghcr.io/matter-js/matterjs-server:stable
+    user: "${PUID}:${PGID}"
+    environment:
+      LISTEN_ADDRESS: ${LISTEN_ADDRESS}
+      TZ: ${TZ}
+    volumes:
+      - ${APP_DATA}/data:/data
+    network_mode: host
+    restart: unless-stopped

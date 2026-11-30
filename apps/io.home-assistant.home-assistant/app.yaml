@@ -36,6 +36,11 @@ ports:
   - {port: 8123, label: Web page and phone app, movable: false}
 data_dirs:
   - {path: config}
+addons:
+  - {entry: io.github.matter-js.matterjs-server, reason: For Matter devices}
+  - {entry: org.eclipse.mosquitto, reason: "For MQTT devices (Zigbee2MQTT, ring-mqtt, Tasmota)"}
+fields:
+  TZ: {label: Time zone, help: Used by your automations.}
 after_install:
   - Open the web page and create your account; Home Assistant then finds devices on your network.
   - For HTTPS, turn it on in the app's HTTPS card; Hearth adds the proxy settings Home Assistant needs.
