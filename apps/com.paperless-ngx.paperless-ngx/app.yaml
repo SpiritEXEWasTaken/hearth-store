@@ -35,7 +35,7 @@ ports:
 env:
   DB_PASSWORD: {generate: password}
   SECRET_KEY: {generate: hex32}
-  ADMIN_PASSWORD: {generate: password, show_as: "Admin password (user: admin)"}
+  ADMIN_PASSWORD: {generate: password, show_as: Admin password}
 options:
   - id: consume
     kind: folder
@@ -67,4 +67,9 @@ data_dirs:
   - {path: consume, owner: user}
   - {path: pgdata}
 after_install:
-  - Sign in as admin; the password is under "Show sign-in details" on this page (change it in your profile).
+  - Sign in with the details under "Show sign-in details" on this page.
+setup:
+  # Paperless creates the account itself at its first start.
+  account: {default_user: admin, min_password: 8, user_env: ADMIN_USER, password_env: ADMIN_PASSWORD}
+  checklist:
+    - "Point your scanner (or a phone scanning app) at the folder for new documents."

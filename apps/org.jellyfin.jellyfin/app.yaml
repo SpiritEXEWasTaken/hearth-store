@@ -66,5 +66,37 @@ data_dirs:
   - {path: media, owner: user}
 backup_exclude: [/cache]
 after_install:
-  - Open the web page and follow the setup wizard; your media folder is at /media inside Jellyfin.
+  - Your media folder is at /media inside Jellyfin; change libraries in Dashboard → Libraries.
   - With hardware conversion on, also turn it on in Dashboard → Playback → Transcoding.
+setup:
+  account: {default_user: admin, min_password: 8}
+  libraries:
+    option: media
+    mount: /media
+    types:
+      movies: [movies, films]
+      tvshows: [shows, tv, tv shows, series]
+      music: [music]
+      homevideos: [photos, pictures, home videos]
+      books: [books, audiobooks]
+  needed: {path: /System/Info/Public, pointer: /StartupWizardCompleted, equals: false}
+  steps:
+    # Jellyfin creates its first user when this is read.
+    - {name: Preparing the first account, method: GET, path: /Startup/User}
+    - name: Creating your account
+      path: /Startup/User
+      body: {Name: "${username}", Password: "${password}"}
+    - name: Adding your libraries
+      each_library: true
+      path: /Library/VirtualFolders
+      query:
+        name: "${library.name}"
+        collectionType: "${library.type}"
+        paths: "${library.path}"
+        refreshLibrary: "true"
+    - name: Allowing apps to connect
+      path: /Startup/RemoteAccess
+      body: {EnableRemoteAccess: true, EnableAutomaticPortMapping: false}
+    - {name: Finishing the setup wizard, path: /Startup/Complete}
+  checklist:
+    - "In the Jellyfin app on your TV or phone, add the server http://${server_ip}:${web_port} and sign in."
