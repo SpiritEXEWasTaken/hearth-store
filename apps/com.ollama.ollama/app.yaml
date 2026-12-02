@@ -53,6 +53,8 @@ options:
         variants: [rocm]
 data_dirs:
   - {path: models}
+addons:
+  - {entry: com.openwebui.openwebui, reason: "A chat page for these models", default: true}
 after_install:
   - Ollama starts with the models you picked. Apps such as Open WebUI use them through the API.
 setup:

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: com.openwebui.openwebui
+name: Open WebUI
+summary: A chat page in your browser for the models Ollama runs here
+description: |
+  Open WebUI is a chat page for the AI models that Ollama runs on this server, a bit like ChatGPT.
+  Chats stay on your server. Anyone with an account can chat; the first account you create becomes
+  the admin.
+
+  It's an add-on of Ollama: it's installed with Ollama when you tick it, and uses the models Ollama has.
+category: ai
+tags: [ai, chat, llm, ollama]
+upstream:
+  website: https://openwebui.com
+  source: https://github.com/open-webui/open-webui
+  docs: https://docs.openwebui.com
+license: Open WebUI License (BSD-3 based, with a branding clause)
+icon: icon.svg
+screenshots:
+  - file: screenshots/1.jpg
+    caption: Open WebUI's sign-in page
+    source: own
+app_name: open-webui
+web:
+  service: web
+  port_env: WEBUI_PORT
+requirements:
+  ram_mb: 1024
+  ram_recommended_mb: 2048
+  data_mb: 1000
+  architectures: [amd64, arm64]
+ports:
+  - {env: WEBUI_PORT, port: 3000, label: Chat page}
+data_dirs:
+  - {path: data}
+after_install:
+  - Open the chat page and create your account. The first account becomes the admin.
+  - Ollama's models appear in the model list. Add more models in Ollama's app page.
