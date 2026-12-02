@@ -540,6 +540,12 @@
               "body": {},
               "each_library": {
                 "type": "boolean"
+              },
+              "each_model": {
+                "type": "boolean"
+              },
+              "progress": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -553,6 +559,64 @@
           "items": {
             "type": "string"
           }
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "choices": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "good_at": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "chat",
+                        "writing",
+                        "reasoning",
+                        "coding",
+                        "vision",
+                        "small"
+                      ]
+                    }
+                  },
+                  "download_mb": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ram_mb": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "recommended": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "download_mb",
+                  "ram_mb"
+                ]
+              }
+            }
+          },
+          "required": [
+            "choices"
+          ]
         }
       }
     }

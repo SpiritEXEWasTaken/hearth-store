@@ -54,4 +54,89 @@ options:
 data_dirs:
   - {path: models}
 after_install:
-  - Ollama starts with no models. Picking and downloading models from Hearth comes with guided setup; until then, apps such as Open WebUI can download them.
+  - Ollama starts with the models you picked. Apps such as Open WebUI use them through the API.
+setup:
+  models:
+    choices:
+      - id: qwen3:0.6b
+        title: Qwen 3 0.6B
+        good_at: [small, chat]
+        download_mb: 498
+        ram_mb: 1500
+        note: "Very small and quick, for simple questions only."
+      - id: qwen3:1.7b
+        title: Qwen 3 1.7B
+        good_at: [small, chat]
+        download_mb: 1296
+        ram_mb: 2300
+      - id: qwen3:4b
+        title: Qwen 3 4B
+        good_at: [chat, writing, reasoning, coding]
+        download_mb: 2381
+        ram_mb: 3400
+        recommended: true
+        note: "A good all-rounder for a server like this."
+      - id: llama3.2:3b
+        title: Llama 3.2 3B
+        good_at: [chat, writing, small]
+        download_mb: 1926
+        ram_mb: 3000
+      - id: gemma3:4b
+        title: Gemma 3 4B
+        good_at: [chat, writing, vision]
+        download_mb: 3196
+        ram_mb: 4200
+        note: "Can also look at pictures."
+      - id: mistral:7b
+        title: Mistral 7B
+        good_at: [chat, writing]
+        download_mb: 4169
+        ram_mb: 5200
+      - id: qwen2.5-coder:7b
+        title: Qwen 2.5 Coder 7B
+        good_at: [coding]
+        download_mb: 4466
+        ram_mb: 5500
+        note: "Written for programming."
+      - id: qwen3:8b
+        title: Qwen 3 8B
+        good_at: [chat, writing, reasoning, coding]
+        download_mb: 4983
+        ram_mb: 6000
+        note: "Smarter than 4B, but tight on 8 GB of RAM."
+      - id: deepseek-r1:8b
+        title: DeepSeek R1 8B
+        good_at: [reasoning]
+        download_mb: 4983
+        ram_mb: 6000
+        note: "Thinks out loud before it answers, so it's slower."
+      - id: qwen2.5vl:7b
+        title: Qwen 2.5 VL 7B
+        good_at: [vision, chat]
+        download_mb: 5692
+        ram_mb: 6700
+        note: "Reads images and scanned documents."
+      - id: gemma3:12b
+        title: Gemma 3 12B
+        good_at: [chat, writing, vision]
+        download_mb: 7786
+        ram_mb: 8800
+        note: "Needs more memory than most small servers have."
+      - id: gpt-oss:20b
+        title: gpt-oss 20B
+        good_at: [reasoning, coding]
+        download_mb: 13152
+        ram_mb: 14200
+        note: "Needs a graphics card with about 16 GB, or that much RAM."
+      - id: qwen3-coder:30b
+        title: Qwen 3 Coder 30B
+        good_at: [coding]
+        download_mb: 17693
+        ram_mb: 18700
+        note: "Large: needs a big graphics card or a lot of RAM."
+  steps:
+    - name: Downloading the models you picked
+      each_model: true
+      progress: true
+      path: /api/pull
+      body: {model: "${model}", stream: true}
