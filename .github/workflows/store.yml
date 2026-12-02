@@ -55,11 +55,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      contents: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v6
@@ -82,8 +78,16 @@ jobs:
       - name: Check it the way Hearth will (built-in trusted keys)
         run: hearth-store verify dist
       - run: mkdir -p dist/schema && cp schema/app.schema.json dist/schema/
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      # Publish the site to the gh-pages branch (GitHub Pages serves it from there). The Pages deploy
+      # action failed on every run with "No artifacts named github-pages", so it isn't used.
+      - name: Publish to the gh-pages branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          touch dist/.nojekyll
+          cd dist
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Publish ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages
