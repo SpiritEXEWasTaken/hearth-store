@@ -1,11 +1,11 @@
 # hearth-store
 
 ![License: not set](https://img.shields.io/badge/license-not%20set-lightgrey)
-![Mostly coded by Claude Code](https://img.shields.io/badge/mostly%20coded%20by-Claude%20Code-D97757)
+![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757)
 ![Last commit](https://img.shields.io/github/last-commit/SpiritEXEWasTaken/hearth-store)
 
 > [!WARNING]
-> **Mostly coded by Claude Code.** This project was written mostly by an AI coding assistant and only lightly reviewed by a human. It is the catalog Hearth reads to decide what to install on your server, so review each entry before you trust it, and keep backups.
+> **AI-assisted.** This project was written with an AI coding assistant and only lightly reviewed by a human. It is the catalog Hearth reads to decide what to install on your server, so review each entry before you trust it, and keep backups.
 
 The app catalog for [Hearth](https://github.com/SpiritEXEWasTaken/hearth), the home-server manager.
 
