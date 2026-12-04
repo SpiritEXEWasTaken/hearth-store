@@ -1,7 +1,7 @@
 # hearth-store
 
 ![License: not set](https://img.shields.io/badge/license-not%20set-lightgrey)
-![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757)
+![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757?logo=claude&logoColor=white)
 ![Last commit](https://img.shields.io/github/last-commit/SpiritEXEWasTaken/hearth-store)
 
 > [!WARNING]
