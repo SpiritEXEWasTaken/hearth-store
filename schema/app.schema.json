@@ -1,0 +1,624 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spiritexewastaken.github.io/hearth-store/schema/app.schema.json",
+  "title": "Hearth store entry (apps/<id>/app.yaml)",
+  "description": "For editors. The hearth-store tool (lint) is the authority and checks more than this.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "description",
+    "category",
+    "upstream",
+    "license",
+    "icon",
+    "app_name",
+    "requirements"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 90
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "media",
+        "photos",
+        "files",
+        "home",
+        "security",
+        "network",
+        "documents",
+        "ai",
+        "gaming",
+        "productivity",
+        "monitoring",
+        "development",
+        "downloads",
+        "communication",
+        "other"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "website",
+        "source"
+      ],
+      "properties": {
+        "website": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "docs": {
+          "type": "string"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX id"
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "\\.(svg|png)$"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "caption",
+          "source"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "'own' or the upstream URL"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "app_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,40}$"
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service"
+      ],
+      "properties": {
+        "service": {
+          "type": "string"
+        },
+        "port_env": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "health": {
+          "type": "string"
+        },
+        "https": {
+          "enum": [
+            "no",
+            "recommended",
+            "required"
+          ]
+        },
+        "dashboard": {
+          "type": "boolean"
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ram_mb",
+        "data_mb",
+        "architectures"
+      ],
+      "properties": {
+        "ram_mb": {
+          "type": "integer"
+        },
+        "ram_recommended_mb": {
+          "type": "integer"
+        },
+        "data_mb": {
+          "type": "integer"
+        },
+        "architectures": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "amd64",
+              "arm64",
+              "arm"
+            ]
+          }
+        },
+        "gpu": {
+          "enum": [
+            "none",
+            "optional",
+            "recommended",
+            "required"
+          ]
+        },
+        "host_network": {
+          "type": "boolean"
+        }
+      }
+    },
+    "notice": {
+      "type": "string"
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "port",
+          "label"
+        ],
+        "properties": {
+          "env": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "protocol": {
+            "enum": [
+              "tcp",
+              "udp"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "movable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "generate": {
+            "enum": [
+              "password",
+              "hex32"
+            ]
+          },
+          "show_as": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "default"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "choice",
+              "gpu",
+              "switch",
+              "folder",
+              "text"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string"
+          },
+          "default": {
+            "type": "string"
+          },
+          "env": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "help": {
+                  "type": "string"
+                },
+                "needs": {
+                  "enum": [
+                    "dri",
+                    "intel",
+                    "amd",
+                    "nvidia"
+                  ]
+                },
+                "variants": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "env": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "on": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "off": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_dirs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "owner": {
+            "enum": [
+              "root",
+              "user"
+            ]
+          }
+        }
+      }
+    },
+    "pin_reasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "backup_exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "after_install": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "addons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry",
+          "reason"
+        ],
+        "properties": {
+          "entry": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "default": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "also_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "default_user": {
+              "type": "string"
+            },
+            "min_password": {
+              "type": "integer"
+            },
+            "user_env": {
+              "type": "string"
+            },
+            "password_env": {
+              "type": "string"
+            }
+          }
+        },
+        "libraries": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "option": {
+              "type": "string"
+            },
+            "mount": {
+              "type": "string"
+            },
+            "types": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "option",
+            "mount",
+            "types"
+          ]
+        },
+        "needed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "pointer": {
+              "type": "string"
+            },
+            "equals": {}
+          },
+          "required": [
+            "path"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "method": {
+                "enum": [
+                  "GET",
+                  "POST"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "query": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "body": {},
+              "each_library": {
+                "type": "boolean"
+              },
+              "each_model": {
+                "type": "boolean"
+              },
+              "progress": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "path"
+            ]
+          }
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "choices": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "good_at": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "chat",
+                        "writing",
+                        "reasoning",
+                        "coding",
+                        "vision",
+                        "small"
+                      ]
+                    }
+                  },
+                  "download_mb": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ram_mb": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "recommended": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "download_mb",
+                  "ram_mb"
+                ]
+              }
+            }
+          },
+          "required": [
+            "choices"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "format": 1,
+  "generated": 1796436834,
+  "commit": "e31f38b8dccb0e44b0257563fa75a87ceda4a5f2",
+  "source": "https://github.com/SpiritEXEWasTaken/hearth-store",
+  "categories": [
+    {
+      "id": "media",
+      "name": "Media"
+    },
+    {
+      "id": "photos",
+      "name": "Photos"
+    },
+    {
+      "id": "files",
+      "name": "Files & sync"
+    },
+    {
+      "id": "home",
+      "name": "Smart home"
+    },
+    {
+      "id": "security",
+      "name": "Passwords & security"
+    },
+    {
+      "id": "network",
+      "name": "Network & DNS"
+    },
+    {
+      "id": "documents",
+      "name": "Documents"
+    },
+    {
+      "id": "ai",
+      "name": "AI"
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming"
+    }
+  ],
+  "apps": [
+    {
+      "id": "com.adguard.adguardhome",
+      "name": "AdGuard Home",
+      "summary": "Block ads and trackers for every device on your network",
+      "category": "network",
+      "tags": [
+        "dns",
+        "ad blocker",
+        "privacy",
+        "pi-hole alternative"
+      ],
+      "app_name": "adguard-home",
+      "icon": "icons/com.adguard.adguardhome.svg",
+      "icon_sha256": "4a65b23ae16bf700f35139e2c10a5f731a32530f2db832abd5612be2523b1f9f",
+      "bundle": "apps/com.adguard.adguardhome.json",
+      "sha256": "c40288108403459b483cf282ea9ed928bf8b08f891971b505359585586f939fa",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 256,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 30,
+          "arm64": 28
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.github.9001.copyparty",
+      "name": "copyparty",
+      "summary": "Fast file server in your browser, with uploads, search and media",
+      "category": "files",
+      "tags": [
+        "files",
+        "sharing",
+        "upload",
+        "webdav",
+        "nas"
+      ],
+      "app_name": "copyparty",
+      "icon": "icons/com.github.9001.copyparty.svg",
+      "icon_sha256": "de05c5a415b6cb5148753c1261178fac376c5a25b2ed079874928e1831df5798",
+      "bundle": "apps/com.github.9001.copyparty.json",
+      "sha256": "eaf9e12a1d1f3b8a7cbc49a6fa06f8900e6bda3b59095d1760bd8a8940a8292b",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 512,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 39,
+          "arm64": 39
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "io.home-assistant.home-assistant",
+      "name": "Home Assistant",
+      "summary": "Control and automate your smart home, locally",
+      "category": "home",
+      "tags": [
+        "smart home",
+        "automation",
+        "iot",
+        "zigbee",
+        "matter"
+      ],
+      "app_name": "home-assistant",
+      "icon": "icons/io.home-assistant.home-assistant.svg",
+      "icon_sha256": "146b366b8c09502742025c4bca4e029e8e4a1b277db837d59a23b93940ebe0e0",
+      "bundle": "apps/io.home-assistant.home-assistant.json",
+      "sha256": "a44e889e8dbe25b1f543df7d7f7bc89adbe8ffd20ac75bb57f1c58495acb61b0",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 661,
+          "arm64": 647
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "recommended",
+        "host_network": true,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "app.immich.immich",
+      "name": "Immich",
+      "summary": "Photo and video backup from your phone, like Google Photos at home",
+      "category": "photos",
+      "tags": [
+        "photos",
+        "videos",
+        "backup",
+        "google photos alternative"
+      ],
+      "app_name": "immich",
+      "icon": "icons/app.immich.immich.svg",
+      "icon_sha256": "a5d4a43899e63ffc7e97246034f7f63cdfdc410aa803c5713d545290601c4d89",
+      "bundle": "apps/app.immich.immich.json",
+      "sha256": "58c09993cc5cb1c950af899d37fc78fe9fd2431b9a30b8d66dfa1a852e6641d4",
+      "badges": {
+        "ram_mb": 4096,
+        "ram_recommended_mb": 6144,
+        "data_mb": 3000,
+        "download_mb": {
+          "amd64": 1100,
+          "arm64": 831
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "optional",
+        "https": "recommended",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "org.jellyfin.jellyfin",
+      "name": "Jellyfin",
+      "summary": "Your own streaming service for movies, shows and music",
+      "category": "media",
+      "tags": [
+        "movies",
+        "tv",
+        "music",
+        "streaming",
+        "plex alternative"
+      ],
+      "app_name": "jellyfin",
+      "icon": "icons/org.jellyfin.jellyfin.svg",
+      "icon_sha256": "7f53cf083dbb3119ec8c5acbd8049c5033227617e461540f70591ac109124306",
+      "bundle": "apps/org.jellyfin.jellyfin.json",
+      "sha256": "b393141d2d7212a43aef36c126dfa8c4ae8be98121efac8b08a17c11931abcf9",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 717,
+          "arm64": 401
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "optional",
+        "https": "recommended",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "io.github.matter-js.matterjs-server",
+      "name": "Matter Server",
+      "summary": "Connects Matter devices to Home Assistant",
+      "category": "home",
+      "tags": [
+        "matter",
+        "thread",
+        "smart home"
+      ],
+      "app_name": "matter-server",
+      "icon": "icons/io.github.matter-js.matterjs-server.svg",
+      "icon_sha256": "cd48da374531cbb1e43e3bc1041c7ec164e5f874d88b2e1afcb401ae7fe47f9c",
+      "bundle": "apps/io.github.matter-js.matterjs-server.json",
+      "sha256": "9f38745cef622d11960781fbe9210f71e89bc8bb894c049e945b4d65f1c7a868",
+      "badges": {
+        "ram_mb": 128,
+        "ram_recommended_mb": 512,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 110,
+          "arm64": 110
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": true,
+        "notice": false,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "org.eclipse.mosquitto",
+      "name": "Mosquitto (MQTT)",
+      "summary": "A small MQTT message broker for smart home devices",
+      "category": "home",
+      "tags": [
+        "mqtt",
+        "broker",
+        "smart home"
+      ],
+      "app_name": "mosquitto",
+      "icon": "icons/org.eclipse.mosquitto.svg",
+      "icon_sha256": "cfb4d83f2195cd3173905dc369318b5db1dfbab744f626c5a26dd6c49e5c873c",
+      "bundle": "apps/org.eclipse.mosquitto.json",
+      "sha256": "79fb6d1723378a1faabd2391b8b8ca0eb007d9af6f4ff26dd66229b7fc9c7b8a",
+      "badges": {
+        "ram_mb": 16,
+        "data_mb": 50,
+        "download_mb": {
+          "amd64": 13,
+          "arm64": 13
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "com.ollama.ollama",
+      "name": "Ollama",
+      "summary": "Run AI language models on your own server",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "llm",
+        "chat",
+        "local ai"
+      ],
+      "app_name": "ollama",
+      "icon": "icons/com.ollama.ollama.svg",
+      "icon_sha256": "c2a14336a00c943cbbe1739d4a9d4146b0606c342fd6876defb6e35f918095bf",
+      "bundle": "apps/com.ollama.ollama.json",
+      "sha256": "79f15d0fd964d508d7642c0a0c228db167eaa9378c314cddc693e46ae33b7c45",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 8192,
+        "data_mb": 5000,
+        "download_mb": {
+          "amd64": 3313,
+          "arm64": 2451
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "recommended",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.openwebui.openwebui",
+      "name": "Open WebUI",
+      "summary": "A chat page in your browser for the models Ollama runs here",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "chat",
+        "llm",
+        "ollama"
+      ],
+      "app_name": "open-webui",
+      "icon": "icons/com.openwebui.openwebui.svg",
+      "icon_sha256": "ee3ef667ab890153e53dc9d345134366f0b4984c5f40c8c3b0607c4fc106180f",
+      "bundle": "apps/com.openwebui.openwebui.json",
+      "sha256": "cbd698101711c6af628162cc21f998f42a9db36ef77308266326b7edfab51d84",
+      "badges": {
+        "ram_mb": 1024,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 1571,
+          "arm64": 1416
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.paperless-ngx.paperless-ngx",
+      "name": "Paperless-ngx",
+      "summary": "Scan, file and search all your paper documents",
+      "category": "documents",
+      "tags": [
+        "documents",
+        "ocr",
+        "scanning",
+        "pdf",
+        "archive"
+      ],
+      "app_name": "paperless",
+      "icon": "icons/com.paperless-ngx.paperless-ngx.svg",
+      "icon_sha256": "ac3f690b151bdf14e16bebea52721178b37ff6198660a1258ec9445eafb2b8d0",
+      "bundle": "apps/com.paperless-ngx.paperless-ngx.json",
+      "sha256": "3d5030f80870919e869d7b3be5cab1249630d31b052c3461c50bb9f96bf3e27b",
+      "badges": {
+        "ram_mb": 1024,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 968,
+          "arm64": 925
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "recommended",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "net.pi-hole.pihole",
+      "name": "Pi-hole",
+      "summary": "Network-wide ad blocking through your own DNS server",
+      "category": "network",
+      "tags": [
+        "dns",
+        "ad blocker",
+        "privacy"
+      ],
+      "app_name": "pihole",
+      "icon": "icons/net.pi-hole.pihole.svg",
+      "icon_sha256": "44944e34a721797c3271cfc6b15dff81cd6fbbf66c7c96da53a34ed39be06ea5",
+      "bundle": "apps/net.pi-hole.pihole.json",
+      "sha256": "92cc69aa6c8b27d0fdfe283939dc2f227d3b8e6a0470343a167dc16606602eb6",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 256,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 41,
+          "arm64": 42
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "app.romm.romm",
+      "name": "RomM",
+      "summary": "A beautiful library for your retro game collection",
+      "category": "gaming",
+      "tags": [
+        "games",
+        "emulation",
+        "retro",
+        "roms"
+      ],
+      "app_name": "romm",
+      "icon": "icons/app.romm.romm.svg",
+      "icon_sha256": "c4da6353cb16e6c5196bf8baab8d4f249626469fe34503d9361764c20b50b7f1",
+      "bundle": "apps/app.romm.romm.json",
+      "sha256": "8cadbcc347c8fab1ebdbf7d8d9c353040958c155dca38c3e258cf276c0ad87be",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 2048,
+        "data_mb": 2000,
+        "download_mb": {
+          "amd64": 603,
+          "arm64": 598
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.github.dani-garcia.vaultwarden",
+      "name": "Vaultwarden",
+      "summary": "Password manager server that works with the Bitwarden apps",
+      "category": "security",
+      "tags": [
+        "passwords",
+        "bitwarden",
+        "passkeys",
+        "2fa"
+      ],
+      "app_name": "vaultwarden",
+      "icon": "icons/com.github.dani-garcia.vaultwarden.svg",
+      "icon_sha256": "afa3af723b4de7f502d2cc962352842a5cb41026bb5940a9f970cb5271b9472b",
+      "bundle": "apps/com.github.dani-garcia.vaultwarden.json",
+      "sha256": "4d4080ebe31e13a1e5b2ce2820835b744ed14820d5e9b81b121dad3f23e50996",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 256,
+        "data_mb": 100,
+        "download_mb": {
+          "amd64": 89,
+          "arm64": 89
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "required",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    }
+  ]
+}
