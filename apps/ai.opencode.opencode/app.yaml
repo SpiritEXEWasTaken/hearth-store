@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: ai.opencode.opencode
+name: OpenCode
+summary: An open source coding agent with a web page, running on your server
+description: |
+  OpenCode is an open source coding agent. Here it runs as a server with its web page, so you can
+  use it from a browser on your network. It can use models from Ollama on this server, so code
+  stays here, or other providers if you add their keys.
+
+  Sessions are kept in its data folder. Its config (providers, models) lives in the config folder.
+category: development
+tags: [ai, coding, agent, llm, local ai, ollama]
+upstream:
+  website: https://opencode.ai
+  source: https://github.com/anomalyco/opencode
+  docs: https://opencode.ai/docs/cli
+license: MIT
+icon: icon.png
+screenshots:
+  - file: screenshots/1.jpg
+    caption: OpenCode's chat screen, from opencode.ai (this server's web page starts with a Connect screen)
+    source: https://opencode.ai/media/card-loops/desktop.720.b4178eb6.webp
+    license: MIT (software); the image is from opencode.ai and its own licence is not stated
+app_name: opencode
+web:
+  service: opencode
+  port_env: WEB_PORT
+requirements:
+  ram_mb: 512
+  ram_recommended_mb: 1024
+  data_mb: 500
+  architectures: [amd64, arm64]
+pin_reasons:
+  ghcr.io/anomalyco/opencode: The project's release job only pushes exact version tags; its `latest` tag is an old 1.x build, so the entry pins the version it was checked with.
+ports:
+  - {env: WEB_PORT, port: 4096, label: Web page and API}
+env:
+  OPENCODE_PASSWORD: {generate: password, show_as: "Web page password (user: opencode)"}
+data_dirs:
+  - {path: share}
+  - {path: config}
+after_install:
+  - "Ollama is a separate app: install it and pick models first. Ollama must be running for OpenCode to use it."
+  - "Open the web page, click Use password (the server address is filled in already), and enter the password under Show sign-in details."
+  - "Other apps and scripts can use the API at /api/... with basic auth, user opencode and that same password."
+  - "To use Ollama from this container, add a provider in the config folder's opencode.json with baseURL http://host.docker.internal:11434/v1 (the Ollama provider section of opencode.ai/docs/providers explains the format)."

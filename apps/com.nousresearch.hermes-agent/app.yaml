@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: com.nousresearch.hermes-agent
+name: Hermes Agent
+summary: A self-improving AI agent that runs on your server, using your Ollama models
+description: |
+  Hermes Agent is an AI agent from Nous Research. It keeps memories across sessions, writes its own
+  skills from what it learns, and can run tools for you on this server.
+
+  Here it runs as a gateway: its OpenAI-compatible API is on the port below, so other apps can use it.
+  To chat with the agent, open a shell in the container and run `hermes` (see "After installing").
+  To use Ollama's models, point Hermes at Ollama (see "After installing").
+category: ai
+tags: [ai, agent, llm, local ai, ollama]
+upstream:
+  website: https://hermesagent.com
+  source: https://github.com/NousResearch/hermes-agent
+  docs: https://hermesagent.com/docs/user-guide/docker
+license: MIT
+icon: icon.png
+screenshots:
+  - file: screenshots/1.png
+    caption: Hermes' chat window, from the project's docs (in this install you chat in a terminal; see After installing)
+    source: https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/docs/images/redesign-conversation.png
+    license: MIT (the project's repository licence)
+app_name: hermes-agent
+web:
+  service: hermes
+  port_env: API_PORT
+  dashboard: false
+requirements:
+  ram_mb: 1024
+  ram_recommended_mb: 2048
+  data_mb: 500
+  architectures: [amd64, arm64]
+notice: "Hermes can run commands and change files inside its container. Only give it access you are happy for it to have."
+ports:
+  - {env: API_PORT, port: 8642, label: OpenAI-compatible API}
+env:
+  API_SERVER_KEY: {generate: hex32, show_as: "API key for other apps (Bearer token)"}
+data_dirs:
+  - {path: data, owner: user}
+after_install:
+  - "Ollama is a separate app: install it first, pick the models you want, then come back here."
+  - "Set Hermes to use Ollama: run `docker exec -it -u hermes hermes-agent-hermes-1 hermes setup`, choose Custom endpoint (the local Ollama/LM Studio option), set the base URL to http://host.docker.internal:11434/v1, leave the API key empty, and pick a model."
+  - "To chat with Hermes, run `docker exec -it -u hermes hermes-agent-hermes-1 hermes` on the server. -u hermes matters: as root the CLI would write files the gateway can't read. If you gave the app another name at install, the container is <app name>-hermes-1."
+  - "The API on the port above needs the API key shown under Show sign-in details."

@@ -1,0 +1,15 @@
+services:
+  opencode:
+    image: ghcr.io/anomalyco/opencode:2.4.6
+    command: serve --hostname 0.0.0.0 --port 4096
+    environment:
+      OPENCODE_PASSWORD: ${OPENCODE_PASSWORD}
+      TZ: ${TZ}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${APP_DATA}/share:/root/.local/share/opencode
+      - ${APP_DATA}/config:/root/.config/opencode
+    ports:
+      - "${WEB_PORT}:4096"
+    restart: unless-stopped
