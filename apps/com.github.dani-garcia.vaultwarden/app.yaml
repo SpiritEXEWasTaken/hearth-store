@@ -46,3 +46,8 @@ data_dirs:
 after_install:
   - The Bitwarden apps and the web vault only work over HTTPS. Hearth turns on HTTPS for this app; use that https:// address everywhere.
   - In the Bitwarden app, choose "self-hosted" and enter the https:// address.
+builtin_backup:
+  steps:
+    - In the web vault, open Tools → Export vault and save an encrypted .json export.
+    - Each user exports their own vault. Attachments aren't included.
+  docs: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault

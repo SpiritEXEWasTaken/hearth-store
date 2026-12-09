@@ -36,3 +36,7 @@ data_dirs:
 after_install:
   - Open the chat page and create your account. The first account becomes the admin.
   - Ollama's models appear in the model list. Add more models in Ollama's app page.
+builtin_backup:
+  steps:
+    - In Open WebUI, open the Admin Panel → Settings → Database.
+    - Use "Download Database" and "Export All Chats", and keep the files somewhere other than this server.

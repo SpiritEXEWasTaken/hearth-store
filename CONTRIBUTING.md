@@ -50,3 +50,5 @@ by container path, and `x-remove-services: [name]` drops a service (e.g. Immich 
 - `addons: [{entry, reason, default}]`: other entries offered with this app. Each stays its own entry and app.
 - `fields: {VARIABLE: {label, help}}`: plain-language labels on the Easy Config form.
 - `also_images: [image]`: older or third-party builds of the same app, so installed copies are recognised.
+- `builtin_backup: {steps: [text], docs: https://…}`: the app's own backup feature, if it has one. Hearth shows
+  it after an off-box backup of the app. Leave it out for apps whose only backup is their data folder.

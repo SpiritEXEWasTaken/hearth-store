@@ -73,3 +73,9 @@ setup:
   account: {default_user: admin, min_password: 8, user_env: ADMIN_USER, password_env: ADMIN_PASSWORD}
   checklist:
     - "Point your scanner (or a phone scanning app) at the folder for new documents."
+builtin_backup:
+  steps:
+    - Paperless has an exporter that writes every document with its tags and notes to a folder.
+    - "In a terminal on this server: docker exec <container of the webserver service> document_exporter ../export"
+    - Copy the export folder somewhere other than this server; document_importer loads it back.
+  docs: https://docs.paperless-ngx.com/administration/#exporter

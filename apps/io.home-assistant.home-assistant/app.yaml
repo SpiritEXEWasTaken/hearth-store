@@ -44,3 +44,9 @@ fields:
 after_install:
   - Open the web page and create your account; Home Assistant then finds devices on your network.
   - For HTTPS, turn it on in the app's HTTPS card; Hearth adds the proxy settings Home Assistant needs.
+builtin_backup:
+  steps:
+    - In Home Assistant, open Settings → System → Backups.
+    - Choose "Set up backups" (or "Back up now") and let Home Assistant make a full backup.
+    - Download the backup and the emergency kit with the encryption key, and keep both somewhere other than this server.
+  docs: https://www.home-assistant.io/common-tasks/general/#backups

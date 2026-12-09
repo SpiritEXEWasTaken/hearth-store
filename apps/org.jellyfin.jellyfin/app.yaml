@@ -100,3 +100,8 @@ setup:
     - {name: Finishing the setup wizard, path: /Startup/Complete}
   checklist:
     - "In the Jellyfin app on your TV or phone, add the server http://${server_ip}:${web_port} and sign in."
+builtin_backup:
+  steps:
+    - In Jellyfin, open the Dashboard → Backups (Jellyfin 10.11 or newer).
+    - Create a backup, then download it and keep it somewhere other than this server.
+  docs: https://jellyfin.org/docs/general/administration/backup-and-restore/

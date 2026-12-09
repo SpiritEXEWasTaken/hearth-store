@@ -403,6 +403,16 @@
         "type": "string"
       }
     },
+    "builtin_backup": {
+      "description": "The app's own backup feature, shown after an off-box backup.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps"],
+      "properties": {
+        "steps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "docs": {"type": "string", "pattern": "^https://"}
+      }
+    },
     "addons": {
       "type": "array",
       "items": {

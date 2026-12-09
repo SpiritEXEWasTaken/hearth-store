@@ -78,3 +78,9 @@ pin_reasons:
 after_install:
   - Open the web page and create the admin account (the first account is the admin).
   - Install the Immich app on your phone and sign in with this server's address.
+builtin_backup:
+  steps:
+    - In Immich, open Administration → Settings → Backup Settings and check that automatic database dumps are on.
+    - The dumps are saved in the backups folder inside the upload folder; copy the newest one somewhere safe.
+    - The dumps and Hearth's off-box backup hold the database, not the photos and videos. Keep a separate copy of the photo library.
+  docs: https://immich.app/docs/administration/backup-and-restore

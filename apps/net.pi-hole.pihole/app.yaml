@@ -41,3 +41,7 @@ data_dirs:
   - {path: etc-pihole}
 after_install:
   - Sign in with the password under "Show sign-in details" on this page, then set your router's DNS server to this server's address.
+builtin_backup:
+  steps:
+    - In Pi-hole, open Settings → Teleporter.
+    - Choose Export to download the settings, blocklists and local DNS records as one file. Import it there to restore.
