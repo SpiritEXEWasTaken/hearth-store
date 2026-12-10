@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: ai.github.copilot-cli
+name: GitHub Copilot CLI
+summary: GitHub's coding agent, run from a terminal on this server
+description: |
+  GitHub Copilot CLI is GitHub's coding agent for a terminal. It reads the files of a project,
+  proposes and makes changes, and runs commands such as tests, builds and git, with your approval.
+
+  Hearth installs the copilot program for one Linux user, so it works with that user's files and
+  permissions and nothing more. It needs a GitHub Copilot subscription: the first time you run it,
+  run /login and follow the code it shows.
+
+  It has no web page of its own: you use it from a terminal on this server, or over SSH.
+category: ai
+tags: [coding agent, terminal, github, copilot, assistant]
+upstream:
+  website: https://github.com/features/copilot/cli
+  source: https://github.com/github/copilot-cli
+  docs: https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+license: LicenseRef-Proprietary
+# GitHub retired the standalone Copilot logo; this is GitHub's own Copilot glyph from Primer Octicons.
+icon: icon.svg
+app_name: copilot
+kind: native
+requirements:
+  ram_mb: 2048
+  ram_recommended_mb: 4096
+  data_mb: 500
+  architectures: [amd64, arm64]
+notice: >-
+  Installs the copilot program for one Linux user. It runs with that user's permissions, so it can read
+  and change that user's files and run commands as that user. It needs a GitHub Copilot subscription,
+  and its licence is GitHub's own (not open source). It is a terminal program: it has no web page, and
+  Hearth does not give it a dashboard tile. Uninstall removes the copilot command only; ~/.copilot keeps
+  your settings, sessions and sign-in.
+native:
+  hosts: [raw.githubusercontent.com, github.com, release-assets.githubusercontent.com]
+  check_url: https://raw.githubusercontent.com/github/copilot-cli/refs/heads/main/install.sh
+  integrity:
+    method: checksum
+    text: >-
+      GitHub's installer downloads copilot-<platform>-<arch>.tar.gz and SHA256SUMS.txt from the same
+      GitHub release, and compares the archive's SHA-256 with the value in that file before it unpacks
+      it. GitHub signs no manifest with a key that Hearth could check, so there is no signature step.
+  needs: [curl, tar, bash]
+  install:
+    # The installer picks the newest release itself, installs into ~/.local/bin and prints what it did.
+    - fetch: {url: "https://raw.githubusercontent.com/github/copilot-cli/refs/heads/main/install.sh", name: install.sh}
+    - run: {argv: [bash, "{scratch}/install.sh"]}
+  # Copilot CLI updates itself (it is on by default and fetches the newest GitHub release).
+  update:
+    - run: {argv: ["{home}/.local/bin/copilot", update]}
+  version: ["{home}/.local/bin/copilot", --version]
+  # The installer writes ~/.local/bin/copilot. Settings, sessions and logs live in ~/.copilot, and the
+  # update cache in ~/.cache/copilot; Hearth never removes those.
+  remove: [.local/bin/copilot]
+after_install:
+  - "In a terminal on this server, run copilot and then /login; it shows a code to enter on GitHub."
+  - "It needs a GitHub Copilot subscription. Enterprise or Business users sign in with their GitHub account."
+  - "The program is ~/.local/bin/copilot; open a new terminal if PATH was just updated."
+  - "It updates itself by default. ~/.copilot keeps your settings and sessions, also after uninstall."

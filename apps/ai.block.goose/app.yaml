@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: ai.block.goose
+name: Goose
+summary: An open source AI agent for your terminal, from the Agentic AI Foundation
+description: |
+  Goose is an open source AI agent that works in a terminal. It reads and changes the files of a
+  project, runs commands and tools, and keeps sessions you can return to. You choose the model
+  provider it uses, including a local model through Ollama on this server.
+
+  Goose began at Block and now lives in the Agentic AI Foundation at the Linux Foundation. Hearth
+  installs the goose program for one Linux user, so it works with that user's permissions.
+
+  It has no web page of its own: you use it from a terminal on this server, or over SSH.
+category: ai
+tags: [coding agent, terminal, open source, agent, ollama]
+upstream:
+  website: https://goose-docs.ai
+  source: https://github.com/aaif-goose/goose
+  docs: https://goose-docs.ai/docs/getting-started/installation
+license: Apache-2.0
+icon: icon.svg
+app_name: goose
+kind: native
+requirements:
+  ram_mb: 2048
+  ram_recommended_mb: 4096
+  data_mb: 500
+  architectures: [amd64, arm64]
+notice: >-
+  Installs the goose program for one Linux user. It runs with that user's permissions, so it can read
+  and change that user's files and run commands as that user. It is a terminal program: it has no web
+  page, and Hearth does not give it a dashboard tile. Uninstall removes the goose command only;
+  ~/.config/goose keeps your settings and providers, and ~/.local/share/goose keeps your sessions.
+native:
+  hosts: [github.com, api.github.com, release-assets.githubusercontent.com]
+  check_url: https://api.github.com/repos/aaif-goose/goose/releases/latest
+  integrity:
+    method: checksum
+    text: >-
+      The download is the release asset goose-<arch>-unknown-linux-<variant>.tar.bz2 from the stable
+      GitHub release, and the installer only unpacks it to read the program out. Goose publishes no
+      manifest or key that Hearth could check, so Hearth records no signature: the release asset is
+      fetched over HTTPS from GitHub and unpacked as-is.
+  needs: [curl, tar, bash]
+  install:
+    # Run from the scratch folder: the script writes its temporary files into the current folder and
+    # deletes them again. With no terminal it skips `goose configure` and says to run it later.
+    - fetch: {url: "https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh", name: download_cli.sh}
+    - run: {argv: [bash, "{scratch}/download_cli.sh"]}
+  # goose updates its own binary; keep the same folder so the update lands in the same place.
+  update:
+    - run: {argv: ["{home}/.local/bin/goose", update]}
+  version: ["{home}/.local/bin/goose", --version]
+  # The installer puts ~/.local/bin/goose. Settings live in ~/.config/goose and sessions in
+  # ~/.local/share/goose, which Hearth leaves in place.
+  remove: [.local/bin/goose]
+after_install:
+  - "In a terminal on this server, run goose configure to pick a model provider."
+  - "For a local model, install Ollama (its own store entry) and choose the Ollama provider."
+  - "The program is ~/.local/bin/goose; open a new terminal if PATH was just updated."
+  - "It never updates itself: use the Update button on this page, or run goose update."
