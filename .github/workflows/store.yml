@@ -33,6 +33,14 @@ jobs:
         run: cargo install --locked --git https://github.com/SpiritEXEWasTaken/hearth --rev ${{ steps.tool.outputs.rev }} --features tool hearth-store
       - name: Lint (format, pins, duplicates, files, ports, variables)
         run: hearth-store lint .
+      - name: Every program entry's address answers
+        run: |
+          # `check-urls` came after the first native entries; older tool builds skip it with a note.
+          if hearth-store --help | grep -q check-urls; then
+            hearth-store check-urls .
+          else
+            echo "::warning::this hearth-store build has no check-urls yet; the native entry addresses were not checked"
+          fi
       - name: Every combination of install options through docker compose
         run: |
           hearth-store combos . --out /tmp/combos
