@@ -32,6 +32,42 @@ hearth-store combos . --out /tmp/combos && for d in /tmp/combos/*/; do (cd "$d" 
 - **notice** for what's *not* included ("No movies, TV shows or music are provided").
 - **Screenshots**: at least one when the app has a web page; `source: own`, or the upstream URL plus its `license`.
 
+## Programs instead of Docker apps
+
+Some apps are command-line programs, not web services (Claude Code is one). Those entries say
+`kind: native` and have a `native:` block instead of `compose.yaml`:
+
+```yaml
+kind: native
+notice: Installs the program for one Linux user; it runs with that user's permissions.
+native:
+  hosts: [downloads.example.org, example.org]   # the only hosts the steps may contact
+  check_url: https://downloads.example.org/latest  # CI requests this
+  integrity:
+    method: both
+    text: The installer checks the SHA-256 of the program against a manifest signed with the vendor's key
+  needs: [curl, gpg, bash]
+  install: [ …typed steps… ]
+  update:  [ …typed steps… ]
+  version: ["{home}/.local/bin/prog", --version]
+  remove:  [.local/bin/prog, .local/share/prog]
+```
+
+- A native entry has **no** `compose.yaml`, `variants`, `ports`, `env`, `options`, `data_dirs`,
+  `addons` or `setup`; `hearth-store lint` rejects them.
+- **Steps are typed**, never shell text: `fetch_text` (a short text checked against an anchored
+  pattern), `fetch` (a file into a scratch folder), `gpg_verify` (a detached signature with a pinned
+  40-digit fingerprint), `sha256_json` (a checksum from a downloaded manifest) and `run` (an argument
+  list). So CI can say exactly what an entry contacts and starts.
+- Steps run as the **Linux user chosen at install time, never as root**. Every address must be
+  `https://` on one of `native.hosts`, and the program a `run` step starts is either a path in that
+  user's home folder or one of `bash sh tar unzip uv pipx python3 npm`.
+- Uninstall removes only the `remove` paths, which must be at least two parts deep under `.local/`.
+  The user's own settings (for example `~/.claude`) are never listed.
+- CI requests every native entry's `check_url`. Run the same check locally with
+  `hearth-store check-urls .`.
+- The full format and the reasoning are in `docs/native-entries.md` in the Hearth repository.
+
 ## Install options
 
 | kind | what it does |
