@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: ai.openai.codex
+name: Codex CLI
+summary: OpenAI's coding agent, run from a terminal on this server
+description: |
+  Codex CLI is OpenAI's coding agent for a terminal. It reads the files of a project, changes them
+  when you ask, and runs commands such as tests, builds and git. It can work in a sandbox, so the
+  agent only touches the folders you allow.
+
+  Hearth installs the codex program for one Linux user, so it works with that user's files and
+  permissions and nothing more. The first time you run it, sign in with a ChatGPT account or an API
+  key.
+
+  It has no web page of its own: you use it from a terminal on this server, or over SSH.
+category: ai
+tags: [coding agent, terminal, openai, assistant]
+upstream:
+  website: https://openai.com/codex
+  source: https://github.com/openai/codex
+  docs: https://github.com/openai/codex#readme
+license: Apache-2.0
+# OpenAI publishes no separate Codex icon, so this is OpenAI's own logo from its GitHub account.
+icon: icon.png
+app_name: codex
+kind: native
+requirements:
+  ram_mb: 2048
+  ram_recommended_mb: 4096
+  # The package is about 191 MB compressed and stays unpacked in ~/.codex; an old release is kept
+  # until nothing uses it any more.
+  data_mb: 1024
+  architectures: [amd64, arm64]
+notice: >-
+  Installs the codex program for one Linux user. It runs with that user's permissions, so it can read
+  and change that user's files and run commands as that user. It is a terminal program: it has no web
+  page, and Hearth does not give it a dashboard tile. Uninstall removes the codex command only;
+  ~/.codex keeps your settings, your sign-in and the program's own copy, which you can delete yourself.
+native:
+  hosts: [releases.openai.com, api.github.com, github.com, release-assets.githubusercontent.com]
+  check_url: https://releases.openai.com/codex/install.sh
+  integrity:
+    method: checksum
+    text: >-
+      OpenAI's installer compares the SHA-256 of the downloaded package with the digest in the
+      release metadata from releases.openai.com (or, when it falls back, with codex-package_SHA256SUMS
+      from the GitHub Release), and then checks that the installed program reports the version it
+      downloaded. OpenAI signs no manifest with a key that Hearth could check, so there is no
+      signature step.
+  needs: [curl, tar, bash]
+  install:
+    # The installer picks the newest release itself (releases.openai.com/codex/channels/latest, then
+    # GitHub Releases), so no version is read here. It honours --release for a fixed version.
+    - fetch: {url: "https://releases.openai.com/codex/install.sh", name: install.sh}
+    - run: {argv: [bash, "{scratch}/install.sh"]}
+  # The same script updates an existing install in place, and keeps the old releases until they are
+  # no longer in use.
+  update:
+    - fetch: {url: "https://releases.openai.com/codex/install.sh", name: install.sh}
+    - run: {argv: [bash, "{scratch}/install.sh"]}
+  version: ["{home}/.local/bin/codex", --version]
+  # The installer writes ~/.local/bin/codex (a link into ~/.codex/packages/standalone/). Your own
+  # settings, sign-in and sessions live in ~/.codex, which Hearth never removes.
+  remove: [.local/bin/codex]
+after_install:
+  - "In a terminal on this server, run codex and sign in with your ChatGPT account or an API key."
+  - "The installer adds ~/.local/bin to PATH in your shell's start-up file the first time, if it is not there yet."
+  - "codex keeps its sign-in and settings in ~/.codex. Uninstall leaves that folder in place."
+  - "Codex works best in a project folder you own; it runs with your permissions."
