@@ -118,12 +118,137 @@
       "pattern": "^[a-z0-9-]{1,40}$"
     },
     "kind": {
-      "description": "compose (a Docker app, the default) or native (a program Hearth installs into a person's home folder).",
+      "description": "compose (a Docker app, the default), native (a program Hearth installs into a person's home folder) or package (a program from the system package manager, installed as root for the whole server).",
       "enum": [
         "compose",
-        "native"
+        "native",
+        "package"
       ],
       "default": "compose"
+    },
+    "package": {
+      "description": "kind: package only: the package, the hosts its steps may contact, the systems it supports and the typed apt steps that install, update and remove it. See docs/package-entries.md in the Hearth repository.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "hosts",
+        "check_url",
+        "integrity",
+        "install",
+        "update",
+        "remove",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "description": "The package apt installs, updates and removes.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.+~-]*$"
+        },
+        "hosts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]*\\.[a-z]{2,}$"
+          }
+        },
+        "check_url": {
+          "description": "An https:// address on one of the hosts; CI requests it.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "distros": {
+          "description": "ID from /etc/os-release and the oldest release that works. Empty: any Debian-based system.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "min_version"],
+            "properties": {
+              "id": {
+                "enum": [
+                  "debian",
+                  "ubuntu",
+                  "linuxmint",
+                  "pop",
+                  "raspbian",
+                  "devuan",
+                  "kali",
+                  "elementary",
+                  "zorin",
+                  "mx",
+                  "neon"
+                ]
+              },
+              "min_version": {
+                "type": "string",
+                "pattern": "^[0-9]+([.][0-9]+)*$"
+              }
+            }
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "text"],
+          "properties": {
+            "method": {
+              "enum": ["checksum", "signature", "both"]
+            },
+            "text": {
+              "description": "What is checked and against what, in plain words.",
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "install": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "description": "One typed step: apt_key, apt_repo, apt_update, apt_install, apt_remove or apt_forget (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "update": {
+          "description": "Run by the Update button: apt_update and apt_install only.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "description": "One typed step: apt_key, apt_repo, apt_update, apt_install, apt_remove or apt_forget (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "remove": {
+          "description": "Run on uninstall: apt_remove and apt_forget only.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "description": "One typed step: apt_key, apt_repo, apt_update, apt_install, apt_remove or apt_forget (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "version": {
+          "description": "A command that prints the installed version; it starts with dpkg-query and names the package.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     },
     "native": {
       "description": "kind: native only: the hosts the steps may contact and the typed steps that install, update and remove the program. See docs/native-entries.md in the Hearth repository.",
