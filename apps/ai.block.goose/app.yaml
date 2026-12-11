@@ -41,7 +41,9 @@ native:
       GitHub release, and the installer only unpacks it to read the program out. Goose publishes no
       manifest or key that Hearth could check, so Hearth records no signature: the release asset is
       fetched over HTTPS from GitHub and unpacked as-is.
-  needs: [curl, tar, bash]
+  # The release asset is a .tar.bz2, and the installer unpacks it with `tar -xjf`, which needs bzip2.
+  # It only says so after a failed extract, so the plan checks bzip2 first.
+  needs: [curl, tar, bzip2, bash]
   install:
     # Run from the scratch folder: the script writes its temporary files into the current folder and
     # deletes them again. With no terminal it skips `goose configure` and says to run it later.
@@ -58,4 +60,5 @@ after_install:
   - "In a terminal on this server, run goose configure to pick a model provider."
   - "For a local model, install Ollama (its own store entry) and choose the Ollama provider."
   - "The program is ~/.local/bin/goose; open a new terminal if PATH was just updated."
+  - "The download is a .tar.bz2, so the server needs bzip2 (Debian and Ubuntu normally have it)."
   - "It never updates itself: use the Update button on this page, or run goose update."
