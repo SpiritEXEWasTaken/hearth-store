@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: ai.xai.grok
+name: Grok Build
+summary: xAI's coding agent, run from a terminal on this server
+description: |
+  Grok Build is xAI's coding agent for a terminal. It reads the files of a project, changes them when
+  you ask, and runs commands such as tests, builds and git.
+
+  Hearth installs the grok program for one Linux user, so it works with that user's files and
+  permissions and nothing more. The first time you run it, sign in with an xAI account.
+
+  It has no web page of its own: you use it from a terminal on this server, or over SSH.
+category: ai
+tags: [coding agent, terminal, xai, grok, assistant]
+upstream:
+  website: https://x.ai/build
+  source: https://github.com/xai-org/grok-build
+  docs: https://docs.grok.com/build/overview
+license: Apache-2.0
+# xAI publishes no separate square file for the CLI; this is the xAI organisation's own logo.
+icon: icon.png
+app_name: grok
+kind: native
+requirements:
+  ram_mb: 2048
+  ram_recommended_mb: 4096
+  data_mb: 1024
+  architectures: [amd64, arm64]
+notice: >-
+  Installs the grok program (and its agent, gork and agent-host names) for one Linux user. It runs with
+  that user's permissions, so it can read and change that user's files and run commands as that user. It
+  is a terminal program: it has no web page, and Hearth does not give it a dashboard tile. Uninstall
+  removes those links from ~/.local/bin only; ~/.grok keeps the program copy, your settings and your
+  sessions, which you can delete yourself.
+native:
+  hosts: [x.ai, storage.googleapis.com]
+  check_url: https://x.ai/cli/unified/install.sh
+  integrity:
+    method: checksum
+    text: >-
+      xAI's installer downloads the release object and its .sha256 from x.ai (with storage.googleapis.com
+      as the fallback feed), compares the SHA-256 before use, and checks that the downloaded program runs
+      as the version it was published for. xAI signs no manifest with a key that Hearth could check, so
+      there is no signature step.
+  needs: [curl, bash]
+  install:
+    # The installer puts the build in ~/.grok/downloads, links it through ~/.grok/bin, and links
+    # agent-host, grok, agent and gork in ~/.local/bin.
+    - fetch: {url: "https://x.ai/cli/unified/install.sh", name: install.sh}
+    - run: {argv: [bash, "{scratch}/install.sh"]}
+  update:
+    - run: {argv: ["{home}/.local/bin/grok", update]}
+  version: ["{home}/.local/bin/grok", --version]
+  # These are the links the installer makes. The build, its settings and sessions stay in ~/.grok.
+  remove: [.local/bin/grok, .local/bin/agent, .local/bin/gork, .local/bin/agent-host]
+after_install:
+  - "In a terminal on this server, run grok and sign in with your xAI account."
+  - "The installer also links agent, gork and agent-host to the same program."
+  - "It updates itself with grok update; ~/.grok keeps the program copy, settings and sessions."
