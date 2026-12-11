@@ -12,7 +12,7 @@ description: |
 category: files
 tags: [files, sharing, upload, webdav, nas]
 upstream:
-  website: https://github.com/9001/copyparty
+  website: https://copyparty.eu/
   source: https://github.com/9001/copyparty
   docs: https://github.com/9001/copyparty/tree/hovudstraum/scripts/docker
 license: MIT
