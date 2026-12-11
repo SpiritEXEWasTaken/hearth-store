@@ -1,0 +1,840 @@
+{
+  "format": 1,
+  "generated": 1796964568,
+  "commit": "6705a5e541d55c21dd49c099c8ac68cd965ed85c",
+  "source": "https://github.com/SpiritEXEWasTaken/hearth-store",
+  "categories": [
+    {
+      "id": "media",
+      "name": "Media"
+    },
+    {
+      "id": "photos",
+      "name": "Photos"
+    },
+    {
+      "id": "files",
+      "name": "Files & sync"
+    },
+    {
+      "id": "home",
+      "name": "Smart home"
+    },
+    {
+      "id": "security",
+      "name": "Passwords & security"
+    },
+    {
+      "id": "network",
+      "name": "Network & DNS"
+    },
+    {
+      "id": "documents",
+      "name": "Documents"
+    },
+    {
+      "id": "ai",
+      "name": "AI"
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming"
+    },
+    {
+      "id": "development",
+      "name": "Development"
+    }
+  ],
+  "apps": [
+    {
+      "id": "com.adguard.adguardhome",
+      "name": "AdGuard Home",
+      "summary": "Block ads and trackers for every device on your network",
+      "category": "network",
+      "tags": [
+        "dns",
+        "ad blocker",
+        "privacy",
+        "pi-hole alternative"
+      ],
+      "app_name": "adguard-home",
+      "icon": "icons/com.adguard.adguardhome.svg",
+      "icon_sha256": "4a65b23ae16bf700f35139e2c10a5f731a32530f2db832abd5612be2523b1f9f",
+      "bundle": "apps/com.adguard.adguardhome.json",
+      "sha256": "c40288108403459b483cf282ea9ed928bf8b08f891971b505359585586f939fa",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 256,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 30,
+          "arm64": 28
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.google.antigravity-cli",
+      "name": "Antigravity CLI",
+      "summary": "Google's coding agent, run from a terminal on this server",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "google",
+        "agy",
+        "assistant"
+      ],
+      "app_name": "agy",
+      "kind": "native",
+      "icon": "icons/com.google.antigravity-cli.png",
+      "icon_sha256": "e0cd08ccd10cd8d08ccf0ba449823ee88495825c0841619618100d3ab089f51e",
+      "bundle": "apps/com.google.antigravity-cli.json",
+      "sha256": "73a3ab734e3b482d6b9c22d7ec980c4dd883d96267b34fd8382fc76eb11321fe",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 4096,
+        "data_mb": 500,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "ai.anthropic.claude-code",
+      "name": "Claude Code",
+      "summary": "Anthropic's coding agent, run from a terminal on this server",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "anthropic",
+        "assistant"
+      ],
+      "app_name": "claude-code",
+      "kind": "native",
+      "icon": "icons/ai.anthropic.claude-code.png",
+      "icon_sha256": "c7b5642f810adfba78781592d9dec18d7eb376c7ebf403c4d882fb9d39f65408",
+      "bundle": "apps/ai.anthropic.claude-code.json",
+      "sha256": "61d1ddb37b21c846c536ed092f2cfb7264c356ea2f6330fb8dd948f31df868d7",
+      "badges": {
+        "ram_mb": 4096,
+        "ram_recommended_mb": 8192,
+        "data_mb": 500,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "ai.anthropic.claude-desktop",
+      "name": "Claude Desktop",
+      "summary": "Anthropic's Claude app for a desktop, with Chat, Cowork and Claude Code",
+      "category": "ai",
+      "tags": [
+        "claude",
+        "anthropic",
+        "chat",
+        "desktop",
+        "cowork"
+      ],
+      "app_name": "claude-desktop",
+      "kind": "package",
+      "icon": "icons/ai.anthropic.claude-desktop.svg",
+      "icon_sha256": "26a8f423ee41f967e9d14dee182d8e96f56236bb43eb22c907ccbf810d9a5896",
+      "bundle": "apps/ai.anthropic.claude-desktop.json",
+      "sha256": "87ff072213dfb4f796fecf4f4f61b965b9f266a6c12ba1708525895e7eb0dbcf",
+      "badges": {
+        "ram_mb": 4096,
+        "ram_recommended_mb": 8192,
+        "data_mb": 1500,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "ai.openai.codex",
+      "name": "Codex CLI",
+      "summary": "OpenAI's coding agent, run from a terminal on this server",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "openai",
+        "assistant"
+      ],
+      "app_name": "codex",
+      "kind": "native",
+      "icon": "icons/ai.openai.codex.png",
+      "icon_sha256": "a4c36896a019505b19414a21f1c2faa1cbfad20af7df81ad09769040d395a9a5",
+      "bundle": "apps/ai.openai.codex.json",
+      "sha256": "ff9313f31d2d8d473bacd9146b6f144117774c2d17a3ef00bd31678048a45fd4",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 4096,
+        "data_mb": 1024,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "com.github.9001.copyparty",
+      "name": "copyparty",
+      "summary": "Fast file server in your browser, with uploads, search and media",
+      "category": "files",
+      "tags": [
+        "files",
+        "sharing",
+        "upload",
+        "webdav",
+        "nas"
+      ],
+      "app_name": "copyparty",
+      "icon": "icons/com.github.9001.copyparty.svg",
+      "icon_sha256": "de05c5a415b6cb5148753c1261178fac376c5a25b2ed079874928e1831df5798",
+      "bundle": "apps/com.github.9001.copyparty.json",
+      "sha256": "d2e936bd5e6602abe98a38bcc5ea9e621b19bf7d40bae96aea6e77c94182c518",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 512,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 39,
+          "arm64": 39
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "ai.codebuff.freebuff",
+      "name": "Freebuff CLI",
+      "summary": "Freebuff's coding agent, run from a terminal on this server",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "freebuff",
+        "codebuff",
+        "assistant"
+      ],
+      "app_name": "freebuff",
+      "kind": "native",
+      "icon": "icons/ai.codebuff.freebuff.png",
+      "icon_sha256": "5020aaec205b930b13b9d5abdd6068f44382d3603ba75c4a6edae8acd8965329",
+      "bundle": "apps/ai.codebuff.freebuff.json",
+      "sha256": "5172bf96bbac4303207d8c08571acde212a577b15a2da38e3c8666268f479133",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 4096,
+        "data_mb": 500,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "ai.github.copilot-cli",
+      "name": "GitHub Copilot CLI",
+      "summary": "GitHub's coding agent, run from a terminal on this server",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "github",
+        "copilot",
+        "assistant"
+      ],
+      "app_name": "copilot",
+      "kind": "native",
+      "icon": "icons/ai.github.copilot-cli.svg",
+      "icon_sha256": "eeafb3c2f333e04ccf7d031ae215f7adafaed4c6352556b0bf79496e048bcdd7",
+      "bundle": "apps/ai.github.copilot-cli.json",
+      "sha256": "0ab0de3d40ce83bcccca663ee1de4b9e03834f19d14b9f12d72d4c04ac6d2481",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 4096,
+        "data_mb": 500,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "ai.block.goose",
+      "name": "Goose",
+      "summary": "An open source AI agent for your terminal, from the Agentic AI Foundation",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "open source",
+        "agent",
+        "ollama"
+      ],
+      "app_name": "goose",
+      "kind": "native",
+      "icon": "icons/ai.block.goose.svg",
+      "icon_sha256": "27cb1fef4a85a1779394dbfd0c7d5285d8cb6b120b36446b1cdbd9aad798da0b",
+      "bundle": "apps/ai.block.goose.json",
+      "sha256": "6187b00d76597a521972db18b4404ccc0297e1b10bd1214c2a05e684d5ebcf43",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 4096,
+        "data_mb": 500,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "ai.xai.grok",
+      "name": "Grok Build",
+      "summary": "xAI's coding agent, run from a terminal on this server",
+      "category": "ai",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "xai",
+        "grok",
+        "assistant"
+      ],
+      "app_name": "grok",
+      "kind": "native",
+      "icon": "icons/ai.xai.grok.png",
+      "icon_sha256": "0bf702b7ba6ca49d44d796e84a22f4978dac0e3b33ef689c175a45f0b6b2cb54",
+      "bundle": "apps/ai.xai.grok.json",
+      "sha256": "f4e2737d802e9cf9864c9bd0c47281c4056f70feb87b5ae7972be98b707c9b51",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 4096,
+        "data_mb": 1024,
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "com.nousresearch.hermes-agent",
+      "name": "Hermes Agent",
+      "summary": "A self-improving AI agent that runs on your server, using your Ollama models",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "agent",
+        "llm",
+        "local ai",
+        "ollama"
+      ],
+      "app_name": "hermes-agent",
+      "icon": "icons/com.nousresearch.hermes-agent.png",
+      "icon_sha256": "681b69a71fe8305422c041434f634660dbffdc34041a9612249966da75d113c7",
+      "bundle": "apps/com.nousresearch.hermes-agent.json",
+      "sha256": "650fe6478f7e93688efaf876808fbc89e327c4db6bda7a6c770d089c6fce4d36",
+      "badges": {
+        "ram_mb": 1024,
+        "ram_recommended_mb": 2048,
+        "data_mb": 500,
+        "download_mb": {
+          "amd64": 1122,
+          "arm64": 1084
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "io.home-assistant.home-assistant",
+      "name": "Home Assistant",
+      "summary": "Control and automate your smart home, locally",
+      "category": "home",
+      "tags": [
+        "smart home",
+        "automation",
+        "iot",
+        "zigbee",
+        "matter"
+      ],
+      "app_name": "home-assistant",
+      "icon": "icons/io.home-assistant.home-assistant.svg",
+      "icon_sha256": "146b366b8c09502742025c4bca4e029e8e4a1b277db837d59a23b93940ebe0e0",
+      "bundle": "apps/io.home-assistant.home-assistant.json",
+      "sha256": "4e914852841def0d1759dd51993ce8380e20b1a78ac95859bcc4c765e7a38ae6",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 660,
+          "arm64": 646
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "recommended",
+        "host_network": true,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "app.immich.immich",
+      "name": "Immich",
+      "summary": "Photo and video backup from your phone, like Google Photos at home",
+      "category": "photos",
+      "tags": [
+        "photos",
+        "videos",
+        "backup",
+        "google photos alternative"
+      ],
+      "app_name": "immich",
+      "icon": "icons/app.immich.immich.svg",
+      "icon_sha256": "a5d4a43899e63ffc7e97246034f7f63cdfdc410aa803c5713d545290601c4d89",
+      "bundle": "apps/app.immich.immich.json",
+      "sha256": "1211acfe46a95fe1af054db49bc9fc9431ea49a9b94487b300d927756e4585d0",
+      "badges": {
+        "ram_mb": 4096,
+        "ram_recommended_mb": 6144,
+        "data_mb": 3000,
+        "download_mb": {
+          "amd64": 1101,
+          "arm64": 831
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "optional",
+        "https": "recommended",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "org.jellyfin.jellyfin",
+      "name": "Jellyfin",
+      "summary": "Your own streaming service for movies, shows and music",
+      "category": "media",
+      "tags": [
+        "movies",
+        "tv",
+        "music",
+        "streaming",
+        "plex alternative"
+      ],
+      "app_name": "jellyfin",
+      "icon": "icons/org.jellyfin.jellyfin.svg",
+      "icon_sha256": "7f53cf083dbb3119ec8c5acbd8049c5033227617e461540f70591ac109124306",
+      "bundle": "apps/org.jellyfin.jellyfin.json",
+      "sha256": "d4d19a277a568e17446d5646df43993f3c87e716cf3cca903fe8ca23e8643d49",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 717,
+          "arm64": 401
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "optional",
+        "https": "recommended",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "io.github.matter-js.matterjs-server",
+      "name": "Matter Server",
+      "summary": "Connects Matter devices to Home Assistant",
+      "category": "home",
+      "tags": [
+        "matter",
+        "thread",
+        "smart home"
+      ],
+      "app_name": "matter-server",
+      "icon": "icons/io.github.matter-js.matterjs-server.svg",
+      "icon_sha256": "cd48da374531cbb1e43e3bc1041c7ec164e5f874d88b2e1afcb401ae7fe47f9c",
+      "bundle": "apps/io.github.matter-js.matterjs-server.json",
+      "sha256": "9f38745cef622d11960781fbe9210f71e89bc8bb894c049e945b4d65f1c7a868",
+      "badges": {
+        "ram_mb": 128,
+        "ram_recommended_mb": 512,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 110,
+          "arm64": 110
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": true,
+        "notice": false,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "org.eclipse.mosquitto",
+      "name": "Mosquitto (MQTT)",
+      "summary": "A small MQTT message broker for smart home devices",
+      "category": "home",
+      "tags": [
+        "mqtt",
+        "broker",
+        "smart home"
+      ],
+      "app_name": "mosquitto",
+      "icon": "icons/org.eclipse.mosquitto.svg",
+      "icon_sha256": "cfb4d83f2195cd3173905dc369318b5db1dfbab744f626c5a26dd6c49e5c873c",
+      "bundle": "apps/org.eclipse.mosquitto.json",
+      "sha256": "79fb6d1723378a1faabd2391b8b8ca0eb007d9af6f4ff26dd66229b7fc9c7b8a",
+      "badges": {
+        "ram_mb": 16,
+        "data_mb": 50,
+        "download_mb": {
+          "amd64": 13,
+          "arm64": 13
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 0
+      }
+    },
+    {
+      "id": "com.ollama.ollama",
+      "name": "Ollama",
+      "summary": "Run AI language models on your own server",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "llm",
+        "chat",
+        "local ai"
+      ],
+      "app_name": "ollama",
+      "icon": "icons/com.ollama.ollama.svg",
+      "icon_sha256": "c2a14336a00c943cbbe1739d4a9d4146b0606c342fd6876defb6e35f918095bf",
+      "bundle": "apps/com.ollama.ollama.json",
+      "sha256": "79f15d0fd964d508d7642c0a0c228db167eaa9378c314cddc693e46ae33b7c45",
+      "badges": {
+        "ram_mb": 2048,
+        "ram_recommended_mb": 8192,
+        "data_mb": 5000,
+        "download_mb": {
+          "amd64": 3313,
+          "arm64": 2451
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "recommended",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.openwebui.openwebui",
+      "name": "Open WebUI",
+      "summary": "A chat page in your browser for the models Ollama runs here",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "chat",
+        "llm",
+        "ollama"
+      ],
+      "app_name": "open-webui",
+      "icon": "icons/com.openwebui.openwebui.svg",
+      "icon_sha256": "ee3ef667ab890153e53dc9d345134366f0b4984c5f40c8c3b0607c4fc106180f",
+      "bundle": "apps/com.openwebui.openwebui.json",
+      "sha256": "546c95c38b7c7259405d8c551f295926ec75f0ab8eb3374eed3fb1692d81e041",
+      "badges": {
+        "ram_mb": 1024,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 1427,
+          "arm64": 1284
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "ai.opencode.opencode",
+      "name": "OpenCode",
+      "summary": "An open source coding agent with a web page, running on your server",
+      "category": "development",
+      "tags": [
+        "ai",
+        "coding",
+        "agent",
+        "llm",
+        "local ai",
+        "ollama"
+      ],
+      "app_name": "opencode",
+      "icon": "icons/ai.opencode.opencode.png",
+      "icon_sha256": "0b34cbbd5ec5df1815d548e05b5f0f352f6472eefd1db5e3262658913c9cd3af",
+      "bundle": "apps/ai.opencode.opencode.json",
+      "sha256": "0cc08d7205e9ceb7d0f3a1cb478f12553c343fb08a6b672c8b92679e15cf857b",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 1024,
+        "data_mb": 500,
+        "download_mb": {
+          "amd64": 138,
+          "arm64": 137
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.paperless-ngx.paperless-ngx",
+      "name": "Paperless-ngx",
+      "summary": "Scan, file and search all your paper documents",
+      "category": "documents",
+      "tags": [
+        "documents",
+        "ocr",
+        "scanning",
+        "pdf",
+        "archive"
+      ],
+      "app_name": "paperless",
+      "icon": "icons/com.paperless-ngx.paperless-ngx.svg",
+      "icon_sha256": "ac3f690b151bdf14e16bebea52721178b37ff6198660a1258ec9445eafb2b8d0",
+      "bundle": "apps/com.paperless-ngx.paperless-ngx.json",
+      "sha256": "2452c500be16923ab240920f6df9052d080cbb29346828a7457d22f87fc487a5",
+      "badges": {
+        "ram_mb": 1024,
+        "ram_recommended_mb": 2048,
+        "data_mb": 1000,
+        "download_mb": {
+          "amd64": 995,
+          "arm64": 952
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "recommended",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "net.pi-hole.pihole",
+      "name": "Pi-hole",
+      "summary": "Network-wide ad blocking through your own DNS server",
+      "category": "network",
+      "tags": [
+        "dns",
+        "ad blocker",
+        "privacy"
+      ],
+      "app_name": "pihole",
+      "icon": "icons/net.pi-hole.pihole.svg",
+      "icon_sha256": "44944e34a721797c3271cfc6b15dff81cd6fbbf66c7c96da53a34ed39be06ea5",
+      "bundle": "apps/net.pi-hole.pihole.json",
+      "sha256": "1dc396654568eba2d605c5a43820258307ddd5c3e0b319cf97b2ad0c4b79d000",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 256,
+        "data_mb": 200,
+        "download_mb": {
+          "amd64": 41,
+          "arm64": 42
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "app.romm.romm",
+      "name": "RomM",
+      "summary": "A beautiful library for your retro game collection",
+      "category": "gaming",
+      "tags": [
+        "games",
+        "emulation",
+        "retro",
+        "roms"
+      ],
+      "app_name": "romm",
+      "icon": "icons/app.romm.romm.svg",
+      "icon_sha256": "c4da6353cb16e6c5196bf8baab8d4f249626469fe34503d9361764c20b50b7f1",
+      "bundle": "apps/app.romm.romm.json",
+      "sha256": "2defdfebcea8c819c4f8a239914c6eef97cc62d914f02fb8ae0b0df1030ca470",
+      "badges": {
+        "ram_mb": 512,
+        "ram_recommended_mb": 2048,
+        "data_mb": 2000,
+        "download_mb": {
+          "amd64": 633,
+          "arm64": 629
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "no",
+        "host_network": false,
+        "notice": true,
+        "screenshots": 1
+      }
+    },
+    {
+      "id": "com.github.dani-garcia.vaultwarden",
+      "name": "Vaultwarden",
+      "summary": "Password manager server that works with the Bitwarden apps",
+      "category": "security",
+      "tags": [
+        "passwords",
+        "bitwarden",
+        "passkeys",
+        "2fa"
+      ],
+      "app_name": "vaultwarden",
+      "icon": "icons/com.github.dani-garcia.vaultwarden.svg",
+      "icon_sha256": "afa3af723b4de7f502d2cc962352842a5cb41026bb5940a9f970cb5271b9472b",
+      "bundle": "apps/com.github.dani-garcia.vaultwarden.json",
+      "sha256": "c442e340833f6bb93aac4549846fe66acfe1f53bd1cf971e3d17e0cfbf7972d9",
+      "badges": {
+        "ram_mb": 64,
+        "ram_recommended_mb": 256,
+        "data_mb": 100,
+        "download_mb": {
+          "amd64": 89,
+          "arm64": 89
+        },
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "gpu": "none",
+        "https": "required",
+        "host_network": false,
+        "notice": false,
+        "screenshots": 1
+      }
+    }
+  ]
+}
