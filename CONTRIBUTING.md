@@ -64,9 +64,48 @@ native:
   user's home folder or one of `bash sh tar unzip uv pipx python3 npm`.
 - Uninstall removes only the `remove` paths, which must be at least two parts deep under `.local/`.
   The user's own settings (for example `~/.claude`) are never listed.
-- CI requests every native entry's `check_url`. Run the same check locally with
+- CI requests every native or package entry's `check_url`. Run the same check locally with
   `hearth-store check-urls .`.
 - The full format and the reasoning are in `docs/native-entries.md` in the Hearth repository.
+
+## Programs from the system package manager
+
+Some apps only come as a distro package or from the vendor's own apt repository (Claude Desktop is
+one). Those entries say `kind: package` and have a `package:` block instead of `compose.yaml`:
+
+```yaml
+kind: package
+notice: Hearth installs this with apt as root, for every user on this server.
+package:
+  name: example-desktop                     # what apt installs, updates and removes
+  hosts: [downloads.example.org]            # the only hosts a step may contact
+  check_url: https://downloads.example.org/key.asc   # CI requests this
+  distros: [{id: debian, min_version: "12"}, {id: ubuntu, min_version: "22.04"}]
+  integrity: {method: signature, text: apt checks the package against the vendor's key…}
+  install:
+    - apt_key: {url: "https://downloads.example.org/key.asc", keyring: example.asc, fingerprint: 31DD…}
+    - apt_repo: {file: example.list, url: "https://downloads.example.org/apt", suite: stable, components: [main], keyring: example.asc, architectures: [amd64, arm64]}
+    - apt_update: {repo: example.list}
+    - apt_install: {package: example-desktop}
+  update:
+    - apt_update: {repo: example.list}
+    - apt_install: {package: example-desktop}
+  remove:
+    - apt_remove: {package: example-desktop}
+    - apt_forget: {file: example.list, keyring: example.asc}
+  version: [dpkg-query, -W, "-f=${Version}", example-desktop]
+```
+
+- A package entry has **no** `compose.yaml`, `variants`, `ports`, `env`, `options`, `data_dirs`,
+  `addons`, `setup` or `web`, and no `native:` block; `hearth-store lint` rejects them.
+- **Steps are typed**, never shell text: `apt_key` (the repository key, with a pinned 40-digit
+  fingerprint), `apt_repo` (one `deb` line in `/etc/apt/sources.list.d`), `apt_update` (that one
+  repository only), `apt_install`, `apt_remove` and `apt_forget` (remove the repository and key).
+- They run **as root for the whole server**, so the entry needs the `system:write` scope at install
+  and a `notice` that says so. `package.distros` names the systems that work, from `/etc/os-release`.
+- `install` has exactly one `apt_install` and `remove` exactly one `apt_remove`, both naming
+  `package.name`. A repository must be refreshed (`apt_update`) before its package is installed.
+- The full format and the reasoning are in `docs/package-entries.md` in the Hearth repository.
 
 ## Install options
 
