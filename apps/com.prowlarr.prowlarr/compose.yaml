@@ -1,0 +1,12 @@
+services:
+  prowlarr:
+    image: ghcr.io/linuxserver/prowlarr:latest
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    volumes:
+      - ${APP_DATA}/config:/config
+    ports:
+      - "${WEB_PORT}:9696"
+    restart: unless-stopped

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: org.qbittorrent.qbittorrent
+name: qBittorrent
+summary: Download torrents from a web page, in your browser
+description: |
+  qBittorrent downloads torrents and keeps them seeding. It has the same features as the desktop
+  program (search, categories, speed limits, a queue) and a web page you open in any browser, so
+  it runs happily on a server with no screen.
+
+  Sonarr and Radarr can send their downloads to it and pick up the finished files. A VPN add-on is
+  offered for setups where the downloads must not use your normal address.
+category: downloads
+tags: [torrent, downloads, bittorrent, automation]
+upstream:
+  website: https://www.qbittorrent.org
+  source: https://github.com/qbittorrent/qBittorrent
+  docs: https://github.com/linuxserver/docker-qbittorrent
+license: GPL-2.0-or-later
+icon: icon.png
+screenshots:
+  - file: screenshots/1.webp
+    caption: The qBittorrent main window (from the project's website)
+    source: https://www.qbittorrent.org/screenshots
+    license: GPL-2.0-or-later (the project's licence)
+app_name: qbittorrent
+web:
+  service: qbittorrent
+  port_env: WEB_PORT
+  https: recommended
+requirements:
+  ram_mb: 256
+  ram_recommended_mb: 512
+  data_mb: 200
+  architectures: [amd64, arm64]
+notice: >-
+  No files are provided. What you download is your responsibility, and some releases are not legal
+  where you live.
+ports:
+  - {env: WEB_PORT, port: 8080, label: Web page}
+  - {env: PEER_PORT, port: 6881, label: Port other peers connect to}
+  - {env: PEER_PORT, port: 6881, protocol: udp, label: Port other peers connect to (UDP)}
+options:
+  - id: media
+    kind: folder
+    label: Where do your downloads go?
+    help: >-
+      Mounted at /data inside qBittorrent. Use the same folder for Sonarr and Radarr, so they can
+      move finished files without copying them.
+    default: ${APP_DATA}/media
+    env: MEDIA
+data_dirs:
+  - {path: config, owner: user}
+  - {path: media, owner: user}
+also_images: [lscr.io/linuxserver/qbittorrent]
+addons:
+  - {entry: tv.sonarr.sonarr, reason: "Ask for TV shows and get the finished files back"}
+  - {entry: tv.radarr.radarr, reason: "Ask for movies and get the finished files back"}
+after_install:
+  - "Open the web page. The first sign-in has a temporary password, which the log shows: on the app's page open Logs and look for 'temporary password'. Change it in Settings → Web UI."
+  - "In Settings → Downloads, set the save path to /data/downloads. That folder is the one chosen at install, as seen from inside qBittorrent."
+  - "For Sonarr and Radarr: add this as a download client with host = the server's address, port = the port on its app page, user name and password as above."

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: dev.seerr.seerr
+name: Seerr
+summary: A web page where family and friends ask for movies and shows
+description: |
+  Seerr sits in front of your media server as a search page. People look for a movie or a show,
+  press Request, and Seerr sends it to Sonarr or Radarr. Everyone sees what is already in the
+  library, what is on its way, and when it is ready to watch.
+
+  It signs people in with their Jellyfin, Plex or Emby account, so you do not make new accounts for
+  them. Seerr replaces Jellyseerr and Overseerr, which are discontinued, and it can take over their
+  settings.
+category: media
+tags: [requests, movies, tv, jellyfin, plex, emby, jellyseerr, overseerr]
+upstream:
+  website: https://seerr.dev
+  source: https://github.com/seerr-team/seerr
+  docs: https://docs.seerr.dev
+license: MIT
+icon: icon.png
+screenshots:
+  - file: screenshots/1.png
+    caption: A Seerr settings page (from the project's own docs)
+    source: https://github.com/seerr-team/seerr/blob/develop/gen-docs/blog/2026-12-01/budget-flow.png
+    license: MIT
+app_name: seerr
+web:
+  service: seerr
+  port_env: WEB_PORT
+  health: /api/v1/settings/public
+  https: recommended
+requirements:
+  ram_mb: 512
+  ram_recommended_mb: 1024
+  data_mb: 500
+  architectures: [amd64, arm64]
+notice: >-
+  No media is provided and nothing is installed for you: Seerr needs a media server, and Sonarr or
+  Radarr, to do anything.
+ports:
+  - {env: WEB_PORT, port: 5055, label: Web page}
+data_dirs:
+  - {path: config, owner: user}
+also_images: [fallenbagel/jellyseerr, sct/overseerr]
+addons:
+  - {entry: org.jellyfin.jellyfin, reason: "The media server that Seerr shows and signs people in with", default: true}
+  - {entry: tv.sonarr.sonarr, reason: "Fetches the TV shows that people request", default: true}
+  - {entry: tv.radarr.radarr, reason: "Fetches the movies that people request", default: true}
+after_install:
+  - "Open the web page and sign in with your Jellyfin (or Plex, or Emby) admin account."
+  - "In the first-run wizard choose your media server, then enter its address: for Jellyfin on this server, http://<server address>:8096, and sign in."
+  - "Add Sonarr and Radarr in Settings → Services, with their server address, port and API key (in Sonarr and Radarr: Settings → General → API Key)."
+  - "Add the people who may ask, in Settings → Users. They sign in with their own media server account."
+  - "Seerr runs as user 1000 inside its container. If the first start cannot write in its config folder, run: chown -R 1000:1000 on that folder."

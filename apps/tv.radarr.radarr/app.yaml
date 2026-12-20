@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: tv.radarr.radarr
+name: Radarr
+summary: Finds, downloads and files the movies you want to watch
+description: |
+  Radarr keeps a list of the movies you want. When one is out in a good quality it searches your
+  indexers, sends the release to your download client, and files the finished file in the right
+  folder with the right name. It can also upgrade a movie when a better copy appears.
+
+  It reads its list of indexers from Prowlarr and its downloads from qBittorrent, or from any
+  client it supports. Jellyfin, Plex and Emby then see the finished movies in your library.
+category: media
+tags: [movies, films, downloads, automation, usenet, torrent, servarr]
+upstream:
+  website: https://radarr.video
+  source: https://github.com/Radarr/Radarr
+  docs: https://wiki.servarr.com/radarr
+license: GPL-3.0-only
+icon: icon.png
+screenshots:
+  - file: screenshots/1.png
+    caption: A movie page in Radarr (from the project's website)
+    source: https://radarr.video/
+    license: GPL-3.0-only (the project's licence)
+app_name: radarr
+web:
+  service: radarr
+  port_env: WEB_PORT
+  https: recommended
+requirements:
+  ram_mb: 512
+  ram_recommended_mb: 1024
+  data_mb: 500
+  architectures: [amd64, arm64]
+notice: >-
+  No movies are provided. Radarr only works with indexers, a download client and folders that you
+  choose, and what you download is your responsibility.
+ports:
+  - {env: WEB_PORT, port: 7878, label: Web page}
+options:
+  - id: media
+    kind: folder
+    label: Where are your movies and finished downloads?
+    help: >-
+      Mounted at /data inside Radarr. Radarr reads movies from and moves downloads inside this one
+      folder, which lets it move files without copying them. Use it for qBittorrent too.
+    default: ${APP_DATA}/media
+    env: MEDIA
+data_dirs:
+  - {path: config, owner: user}
+  - {path: media, owner: user}
+also_images: [lscr.io/linuxserver/radarr]
+addons:
+  - {entry: com.prowlarr.prowlarr, reason: "Find and manage the indexers that Radarr searches", default: true}
+  - {entry: org.qbittorrent.qbittorrent, reason: "Download the releases that Radarr finds", default: true}
+  - {entry: dev.seerr.seerr, reason: "Let other people ask for movies from a web page"}
+  - {entry: org.jellyfin.jellyfin, reason: "Play the movies that Radarr files in Jellyfin"}
+after_install:
+  - "Open the web page and set a login first: Settings → General → Security, Authentication: Forms, then a user name and password. Radarr is open to your network until you do."
+  - "In Settings → Media Management, set the root folder to /data/movies. That folder is the one chosen at install, as seen from inside Radarr."
+  - "Add your indexers in Settings → Indexers, or install Prowlarr and add Radarr there; Prowlarr sends them to Radarr for you."
+  - "Add your download client in Settings → Download Clients (qBittorrent: host is the server's address, port 8080 inside its container, category movies)."

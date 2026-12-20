@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: tv.sonarr.sonarr
+name: Sonarr
+summary: Finds, downloads and files the TV shows you want to watch
+description: |
+  Sonarr keeps track of the TV shows you follow. When a new episode is out it searches your
+  indexers, sends the release to your download client, and files the finished file in the right
+  folder with the right name. It can also upgrade old episodes to better copies.
+
+  It reads its list of indexers from Prowlarr and its downloads from qBittorrent, or from any
+  client it supports. Jellyfin, Plex and Emby then see the finished shows in your library.
+category: media
+tags: [tv, shows, series, downloads, automation, usenet, torrent, servarr]
+upstream:
+  website: https://sonarr.tv
+  source: https://github.com/Sonarr/Sonarr
+  docs: https://wiki.servarr.com/sonarr
+license: GPL-3.0-only
+icon: icon.png
+screenshots:
+  - file: screenshots/1.png
+    caption: A series page in Sonarr (from the project's website)
+    source: https://sonarr.tv/
+    license: GPL-3.0-only (the project's licence)
+app_name: sonarr
+web:
+  service: sonarr
+  port_env: WEB_PORT
+  https: recommended
+requirements:
+  ram_mb: 512
+  ram_recommended_mb: 1024
+  data_mb: 500
+  architectures: [amd64, arm64]
+notice: >-
+  No TV shows are provided. Sonarr only works with indexers, a download client and folders that
+  you choose, and what you download is your responsibility.
+ports:
+  - {env: WEB_PORT, port: 8989, label: Web page}
+options:
+  - id: media
+    kind: folder
+    label: Where are your shows and finished downloads?
+    help: >-
+      Mounted at /data inside Sonarr. Sonarr reads shows from and moves downloads inside this one
+      folder, which lets it move files without copying them. Use it for qBittorrent too.
+    default: ${APP_DATA}/media
+    env: MEDIA
+data_dirs:
+  - {path: config, owner: user}
+  - {path: media, owner: user}
+also_images: [lscr.io/linuxserver/sonarr]
+addons:
+  - {entry: com.prowlarr.prowlarr, reason: "Find and manage the indexers that Sonarr searches", default: true}
+  - {entry: org.qbittorrent.qbittorrent, reason: "Download the releases that Sonarr finds", default: true}
+  - {entry: dev.seerr.seerr, reason: "Let other people ask for shows from a web page"}
+  - {entry: org.jellyfin.jellyfin, reason: "Play the shows that Sonarr files in Jellyfin"}
+after_install:
+  - "Open the web page and set a login first: Settings → General → Security, Authentication: Forms, then a user name and password. Sonarr is open to your network until you do."
+  - "In Settings → Media Management, set the root folder to /data/tv. That folder is the one chosen at install, as seen from inside Sonarr."
+  - "Add your indexers in Settings → Indexers, or install Prowlarr and add Sonarr there; Prowlarr sends them to Sonarr for you."
+  - "Add your download client in Settings → Download Clients (qBittorrent: host is the server's address, port 8080 inside its container, category tv)."

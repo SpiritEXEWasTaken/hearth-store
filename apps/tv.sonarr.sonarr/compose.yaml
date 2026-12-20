@@ -1,0 +1,13 @@
+services:
+  sonarr:
+    image: ghcr.io/linuxserver/sonarr:latest
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    volumes:
+      - ${APP_DATA}/config:/config
+      - ${MEDIA}:/data
+    ports:
+      - "${WEB_PORT}:8989"
+    restart: unless-stopped
