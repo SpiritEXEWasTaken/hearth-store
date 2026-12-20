@@ -41,6 +41,7 @@ ports:
   - {env: WEB_PORT, port: 5055, label: Web page}
 data_dirs:
   - {path: config, owner: user}
+also_images: [fallenbagel/jellyseerr, sct/overseerr]
 addons:
   - {entry: org.jellyfin.jellyfin, reason: "The media server that Seerr shows and signs people in with", default: true}
   - {entry: tv.sonarr.sonarr, reason: "Fetches the TV shows that people request", default: true}

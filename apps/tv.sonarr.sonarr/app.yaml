@@ -49,6 +49,7 @@ options:
 data_dirs:
   - {path: config, owner: user}
   - {path: media, owner: user}
+also_images: [lscr.io/linuxserver/sonarr]
 addons:
   - {entry: com.prowlarr.prowlarr, reason: "Find and manage the indexers that Sonarr searches", default: true}
   - {entry: org.qbittorrent.qbittorrent, reason: "Download the releases that Sonarr finds", default: true}

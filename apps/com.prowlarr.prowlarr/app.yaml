@@ -39,6 +39,7 @@ ports:
   - {env: WEB_PORT, port: 9696, label: Web page}
 data_dirs:
   - {path: config, owner: user}
+also_images: [lscr.io/linuxserver/prowlarr]
 addons:
   - {entry: tv.sonarr.sonarr, reason: "Send the indexers to Sonarr for TV shows", default: true}
   - {entry: tv.radarr.radarr, reason: "Send the indexers to Radarr for movies", default: true}

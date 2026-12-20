@@ -51,6 +51,7 @@ options:
 data_dirs:
   - {path: config, owner: user}
   - {path: media, owner: user}
+also_images: [lscr.io/linuxserver/qbittorrent]
 addons:
   - {entry: tv.sonarr.sonarr, reason: "Ask for TV shows and get the finished files back"}
   - {entry: tv.radarr.radarr, reason: "Ask for movies and get the finished files back"}
