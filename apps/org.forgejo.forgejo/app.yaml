@@ -43,6 +43,6 @@ options:
 data_dirs:
   - {path: data}
 after_install:
-  - "Open the web page and create the first account; it becomes the administrator."
+  - "Open the web page, check the prefilled settings and click Install site. Fill in the Administrator Account fields with your own admin name, email and password first."
   - "Clone and web links use the address and ports given here. To change the address later, set ROOT_URL and SSH_DOMAIN in data/gitea/conf/app.ini."
   - "To close open sign-ups to other people, untick \"Allow registration\" in Site Administration or set FORGEJO__service__DISABLE_REGISTRATION=true in the app's config."
