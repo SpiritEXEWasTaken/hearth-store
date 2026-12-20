@@ -1,0 +1,11 @@
+services:
+  kavita:
+    image: jvmilazz0/kavita:latest
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${APP_DATA}/config:/kavita/config
+      - ${BOOKS_DIR}:/books:ro
+    ports:
+      - "${WEB_PORT}:5000"
+    restart: unless-stopped

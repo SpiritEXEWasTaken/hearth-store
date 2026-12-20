@@ -1,0 +1,12 @@
+services:
+  music-assistant:
+    image: ghcr.io/music-assistant/server:latest
+    network_mode: host
+    environment:
+      LOG_LEVEL: info
+      TZ: ${TZ}
+    volumes:
+      - ${APP_DATA}/data:/data
+      - ${MUSIC_DIR}:/media:ro
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
