@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: com.prowlarr.prowlarr
+name: Prowlarr
+summary: One place for your indexers, shared with Sonarr and Radarr
+description: |
+  Prowlarr keeps the list of indexers and trackers that your other apps search. You add an
+  indexer once, and Prowlarr sends it to Sonarr and Radarr for you, with the same settings. It
+  also tests each indexer and shows which ones fail.
+
+  It can use FlareSolverr for sites that block automated requests. Alongside Sonarr and Radarr, it
+  is the middle part of the usual media setup.
+category: downloads
+tags: [indexers, usenet, torrent, automation, servarr, sonarr, radarr]
+upstream:
+  website: https://prowlarr.com
+  source: https://github.com/Prowlarr/Prowlarr
+  docs: https://wiki.servarr.com/prowlarr
+license: GPL-3.0-only
+icon: icon.png
+screenshots:
+  - file: screenshots/1.png
+    caption: The indexer list in Prowlarr (from the project's website)
+    source: https://prowlarr.com/
+    license: GPL-3.0-only (the project's licence)
+app_name: prowlarr
+web:
+  service: prowlarr
+  port_env: WEB_PORT
+  https: recommended
+requirements:
+  ram_mb: 256
+  ram_recommended_mb: 512
+  data_mb: 200
+  architectures: [amd64, arm64]
+notice: >-
+  No indexers are provided. Prowlarr needs an account on the indexers or trackers that you add, and
+  what they return is your responsibility.
+ports:
+  - {env: WEB_PORT, port: 9696, label: Web page}
+data_dirs:
+  - {path: config, owner: user}
+addons:
+  - {entry: tv.sonarr.sonarr, reason: "Send the indexers to Sonarr for TV shows", default: true}
+  - {entry: tv.radarr.radarr, reason: "Send the indexers to Radarr for movies", default: true}
+after_install:
+  - "Open the web page and set a login first: Settings → General → Security, Authentication: Forms, then a user name and password. Prowlarr is open to your network until you do."
+  - "Add your indexers in Indexers → Add Indexer, then press Test on each one."
+  - "In Settings → Apps, add Sonarr and Radarr with their web addresses and API keys (in Sonarr and Radarr: Settings → General → API Key). Prowlarr then sends every indexer to both."
