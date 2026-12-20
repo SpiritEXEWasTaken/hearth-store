@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: com.tsightler.ring-mqtt
+name: Ring-MQTT
+summary: Brings Ring doorbells, cameras and alarms into MQTT and Home Assistant
+description: |
+  Ring-MQTT connects to your Ring account through the same API the Ring app uses, and publishes
+  your doorbells, cameras, alarms and lights as MQTT devices that Home Assistant and other tools
+  can use. It can also serve an RTSP stream from each Ring camera.
+
+  This entry runs a small Mosquitto broker next to it with a generated password, so it works on
+  its own. Home Assistant on this server can use that broker too.
+category: home
+tags: [ring, doorbell, camera, mqtt, smart home, home assistant]
+upstream:
+  website: https://github.com/tsightler/ring-mqtt
+  source: https://github.com/tsightler/ring-mqtt
+  docs: https://github.com/tsightler/ring-mqtt/wiki
+license: MIT
+icon: icon.png
+app_name: ring-mqtt
+requirements:
+  ram_mb: 256
+  ram_recommended_mb: 384
+  data_mb: 100
+  architectures: [amd64, arm64]
+notice: >-
+  Ring devices use Ring's cloud service; this is not local control. The Ring sign-in page on port
+  55123 has no password and is only needed during first setup. A Ring Protect subscription is
+  needed for event recordings.
+ports:
+  - {env: MQTT_PORT, port: 1883, label: MQTT broker for Home Assistant (this server only)}
+  - {env: WEB_PORT, port: 55123, label: Ring sign-in page and 2FA}
+  - {env: RTSP_PORT, port: 8554, label: RTSP camera streams (this server only)}
+env:
+  MQTT_USER: {value: ringmqtt}
+  MQTT_PASSWORD: {generate: password, show_as: "MQTT password (user: ringmqtt)"}
+data_dirs:
+  - {path: data}
+  - {path: mqtt}
+after_install:
+  - "Open the Ring sign-in page at http://<server>:55123 (or the port shown here) and sign in with your Ring account and the 2FA code sent to your phone. The page only runs until a refresh token is saved."
+  - "For Home Assistant: add the MQTT integration with broker localhost, port 1883, user ringmqtt, and the password under Show sign-in details. Home Assistant must run on this server with host networking."
+  - "Camera RTSP streams are on this server's port 8554 (127.0.0.1 only)."

@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: xyz.echomuse.echomuse
+name: EchoMuse
+summary: Turns old Echo Dot (2nd gen) speakers into a private voice assistant for Home Assistant
+description: |
+  EchoMuse gives an Amazon Echo Dot (2nd gen) or Echo (2nd gen) a new life as a voice satellite
+  for Home Assistant. The wake word runs on the Echo itself, so nothing is sent until it hears
+  you, and no Amazon account or subscription is involved.
+
+  A controller on the server manages your reflashed Echoes, and each Echo then shows up in Home
+  Assistant as an ESPHome voice satellite.
+category: home
+tags: [voice assistant, echo, alexa, home assistant, esphome, smart home]
+upstream:
+  website: https://github.com/wilbowes/EchoMuse
+  source: https://github.com/wilbowes/EchoMuse
+  docs: https://github.com/wilbowes/EchoMuse#readme
+license: MIT
+icon: icon.png
+screenshots:
+  - file: screenshots/1.png
+    caption: The EchoMuse dashboard with three Echoes online (from the project's README)
+    source: https://github.com/wilbowes/EchoMuse/blob/main/docs/images/readme/hero.png
+    license: MIT (the project's repository licence)
+app_name: echomuse
+web:
+  service: echomuse-controller
+  port: 8768
+  https: recommended
+requirements:
+  ram_mb: 256
+  ram_recommended_mb: 512
+  data_mb: 200
+  architectures: [amd64, arm64]
+  host_network: true
+ports:
+  - {port: 8768, label: Dashboard, movable: false}
+  - {port: 8767, label: Echo devices connect here, movable: false}
+  - {port: 8770, label: Echo devices over TLS, movable: false}
+options:
+  - id: server_ip
+    kind: text
+    label: This server's LAN address
+    help: Echo devices connect to this address. Leave it empty to detect the address from the routing table; the controller refuses to guess.
+    default: ""
+    env: SERVER_IP
+data_dirs:
+  - {path: data}
+addons:
+  - {entry: io.home-assistant.home-assistant, reason: "Runs the voice assistant the Echoes talk to"}
+after_install:
+  - "Each Echo Dot (2nd gen) or Echo (2nd gen) must be reflashed with EchoMuse firmware first; the project's README has the device steps."
+  - "EchoMuse uses host networking for mDNS and one ESPHome port per Echo (from 16001), so its ports are fixed."
+  - "Open the dashboard and approve each Echo that appears. Install Home Assistant and its ESPHome integration to give them voice commands."

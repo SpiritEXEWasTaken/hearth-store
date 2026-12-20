@@ -1,0 +1,22 @@
+services:
+  echomuse-controller:
+    image: ghcr.io/wilbowes/echomuse-controller:latest
+    network_mode: host
+    environment:
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8767"
+      SERVER_TLS_PORT: "8770"
+      REQUIRE_DEVICE_TLS: "0"
+      API_PORT: "8768"
+      SERVER_IP: ${SERVER_IP}
+      MDNS_NAME: echomuse
+      ESPHOME_PROJECT_VERSION: "2.0.0"
+      EM_ESPHOME_PORT_BASE: "16001"
+      OWW_MODEL: hey_jarvis
+      OWW_THRESHOLD: "0.5"
+      DB_PATH: /app/data/echomuse.db
+      DEVICE_APPROVAL: strict
+      DEBUG: "0"
+    volumes:
+      - ${APP_DATA}/data:/app/data
+    restart: unless-stopped

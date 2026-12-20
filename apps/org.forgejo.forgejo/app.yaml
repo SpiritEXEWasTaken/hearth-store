@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: org.forgejo.forgejo
+name: Forgejo
+summary: A light, self-hosted Git server for your code repositories
+description: |
+  Forgejo is a self-hosted Git forge: repositories with issues, pull requests, wiki pages and
+  releases, a web editor, and Actions for running CI. It is the community-run fork of Gitea and
+  runs comfortably on a small server.
+
+  It keeps its data in an SQLite database in its data folder, so it needs no separate database app.
+category: development
+tags: [git, forge, code, repositories, gitea]
+upstream:
+  website: https://forgejo.org
+  source: https://codeberg.org/forgejo/forgejo
+  docs: https://forgejo.org/docs/latest/
+license: GPL-3.0-or-later
+icon: icon.svg
+screenshots:
+  - file: screenshots/1.png
+    caption: The Forgejo landing page before signing in
+    source: own
+app_name: forgejo
+web:
+  service: forgejo
+  port_env: WEB_PORT
+  https: recommended
+requirements:
+  ram_mb: 256
+  ram_recommended_mb: 512
+  data_mb: 500
+  architectures: [amd64, arm64]
+ports:
+  - {env: WEB_PORT, port: 3000, label: Web page}
+  - {env: SSH_PORT, port: 2222, label: Git over SSH}
+options:
+  - id: domain
+    kind: text
+    label: Address of this Forgejo
+    help: The host name or address people use to open Forgejo (for example jarvis or 192.168.1.20). It is used in web links and SSH clone addresses.
+    default: localhost
+    env: FORGEJO_DOMAIN
+data_dirs:
+  - {path: data}
+after_install:
+  - "Open the web page and create the first account; it becomes the administrator."
+  - "Clone and web links use the address and ports given here. To change the address later, set ROOT_URL and SSH_DOMAIN in data/gitea/conf/app.ini."
+  - "To close open sign-ups to other people, untick \"Allow registration\" in Site Administration or set FORGEJO__service__DISABLE_REGISTRATION=true in the app's config."

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../schema/app.schema.json
+id: org.kareadita.kavita
+name: Kavita
+summary: Read and manage your books, comics and manga library in the browser
+description: |
+  Kavita is a fast, self-hosted digital library for books, comics and manga. It organizes your
+  files into series and volumes, keeps track of reading progress, and has a reader built in for
+  the browser and for phones and tablets.
+
+  Point it at the folder that holds your books and comics, add a library in Kavita, and start
+  reading.
+category: media
+tags: [books, comics, manga, reading, library, opds]
+upstream:
+  website: https://www.kavitareader.com
+  source: https://github.com/Kareadita/Kavita
+  docs: https://wiki.kavitareader.com
+license: GPL-3.0-only
+icon: icon.png
+screenshots:
+  - file: screenshots/1.jpg
+    caption: The Kavita sign-in page
+    source: own
+app_name: kavita
+web:
+  service: kavita
+  port_env: WEB_PORT
+  https: recommended
+requirements:
+  ram_mb: 256
+  ram_recommended_mb: 512
+  data_mb: 300
+  architectures: [amd64, arm64]
+ports:
+  - {env: WEB_PORT, port: 5000, label: Web page}
+options:
+  - id: books
+    kind: folder
+    label: Where are your books, comics and manga?
+    help: Mounted read-only at /books inside Kavita. Add it as a library in Kavita after you create your account.
+    default: ${APP_DATA}/books
+    env: BOOKS_DIR
+data_dirs:
+  - {path: config}
+  - {path: books}
+also_images: [kizaing/kavita]
+after_install:
+  - "Open the web page and create the admin account."
+  - "In Kavita choose Add Library, pick the type (Manga, Comic or Book), and use the folder /books. That is the folder chosen at install, as seen from inside Kavita."
