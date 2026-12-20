@@ -41,7 +41,7 @@ options:
   - id: server_ip
     kind: text
     label: This server's LAN address
-    help: Echo devices connect to this address. Leave it empty to detect the address from the routing table; the controller refuses to guess.
+    help: "Use an IPv4 address only, for example 192.168.1.20. Do not use a host name: the controller rejects it. Echo devices connect to this address. Leave it empty to detect the address from the routing table; the controller refuses to guess."
     default: ""
     env: SERVER_IP
 data_dirs:
