@@ -72,9 +72,10 @@ options:
 data_dirs:
   - {path: library}
   - {path: postgres}
-backup_exclude: [/data/thumbs, /data/encoded-video]
+  - {path: cache}
+backup_exclude: [/cache, /data/thumbs, /data/encoded-video]
 pin_reasons:
-  ghcr.io/immich-app/postgres: Immich needs this exact Postgres build with its vector search extensions (from Immich's own compose file).
+  ghcr.io/immich-app/postgres: Immich needs this exact Postgres build with its vector search extensions (from Immich's own compose file). Immich v4 uses Postgres 19.
 after_install:
   - Open the web page and create the admin account (the first account is the admin).
   - Install the Immich app on your phone and sign in with this server's address.

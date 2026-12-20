@@ -1,6 +1,6 @@
 services:
   immich-machine-learning:
-    image: ghcr.io/immich-app/immich-machine-learning:v3-cuda
+    image: ghcr.io/immich-app/immich-machine-learning:v4-cuda
     deploy:
       resources:
         reservations:
