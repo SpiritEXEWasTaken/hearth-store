@@ -1,4 +1,27 @@
 services:
+  ring-mqtt:
+    image: tsightler/ring-mqtt:latest
+    depends_on:
+      - mosquitto
+    environment:
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      TZ: ${TZ}
+    # Writes the Ring-MQTT config on first start so it points at the broker below, then runs the image's start script.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -f /data/config.json ]; then
+          printf '{"mqtt_url":"mqtt://%s:%s@mosquitto:1883","enable_cameras":true,"enable_modes":false,"enable_panic":false}\n' "$$MQTT_USER" "$$MQTT_PASSWORD" > /data/config.json
+        fi
+        exec /init
+    volumes:
+      - ${APP_DATA}/data:/data
+    ports:
+      - "127.0.0.1:${RTSP_PORT}:8554"
+      - "${WEB_PORT}:55123"
+    restart: unless-stopped
   mosquitto:
     image: eclipse-mosquitto:2
     environment:
@@ -18,27 +41,4 @@ services:
       - ${APP_DATA}/mqtt:/mosquitto/data
     ports:
       - "127.0.0.1:${MQTT_PORT}:1883"
-    restart: unless-stopped
-  ring-mqtt:
-    image: tsightler/ring-mqtt:latest
-    depends_on:
-      - mosquitto
-    environment:
-      MQTT_USER: ${MQTT_USER}
-      MQTT_PASSWORD: ${MQTT_PASSWORD}
-      TZ: ${TZ}
-    # Writes the Ring-MQTT config on first start so it points at the broker above, then runs the image's start script.
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        set -e
-        if [ ! -f /data/config.json ]; then
-          printf '{"mqtt_url":"mqtt://%s:%s@mosquitto:1883","enable_cameras":true,"enable_modes":false,"enable_panic":false}\n' "$$MQTT_USER" "$$MQTT_PASSWORD" > /data/config.json
-        fi
-        exec /init
-    volumes:
-      - ${APP_DATA}/data:/data
-    ports:
-      - "127.0.0.1:${RTSP_PORT}:8554"
-      - "${WEB_PORT}:55123"
     restart: unless-stopped
