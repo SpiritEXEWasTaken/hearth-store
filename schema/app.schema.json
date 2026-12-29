@@ -1,0 +1,901 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spiritexewastaken.github.io/hearth-store/schema/app.schema.json",
+  "title": "Hearth store entry (apps/<id>/app.yaml)",
+  "description": "For editors. The hearth-store tool (lint) is the authority and checks more than this.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "description",
+    "category",
+    "upstream",
+    "license",
+    "icon",
+    "app_name",
+    "requirements"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 90
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "media",
+        "photos",
+        "files",
+        "home",
+        "security",
+        "network",
+        "documents",
+        "ai",
+        "gaming",
+        "productivity",
+        "monitoring",
+        "development",
+        "downloads",
+        "communication",
+        "other"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "website",
+        "source"
+      ],
+      "properties": {
+        "website": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "docs": {
+          "type": "string"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX id"
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "\\.(svg|png)$"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "caption",
+          "source"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "'own' or the upstream URL"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "app_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,40}$"
+    },
+    "kind": {
+      "description": "compose (a Docker app, the default), native (a program Hearth installs into a person's home folder) or package (a program from the system package manager, installed as root for the whole server).",
+      "enum": [
+        "compose",
+        "native",
+        "package"
+      ],
+      "default": "compose"
+    },
+    "package": {
+      "description": "kind: package only: the package, the hosts its steps may contact, the systems it supports and the typed apt steps that install, update and remove it. See docs/package-entries.md in the Hearth repository.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "hosts",
+        "check_url",
+        "integrity",
+        "install",
+        "update",
+        "remove",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "description": "The package apt installs, updates and removes.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.+~-]*$"
+        },
+        "hosts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]*\\.[a-z]{2,}$"
+          }
+        },
+        "check_url": {
+          "description": "An https:// address on one of the hosts; CI requests it.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "distros": {
+          "description": "ID from /etc/os-release and the oldest release that works. Empty: any Debian-based system.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "min_version"],
+            "properties": {
+              "id": {
+                "enum": [
+                  "debian",
+                  "ubuntu",
+                  "linuxmint",
+                  "pop",
+                  "raspbian",
+                  "devuan",
+                  "kali",
+                  "elementary",
+                  "zorin",
+                  "mx",
+                  "neon"
+                ]
+              },
+              "min_version": {
+                "type": "string",
+                "pattern": "^[0-9]+([.][0-9]+)*$"
+              }
+            }
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "text"],
+          "properties": {
+            "method": {
+              "enum": ["checksum", "signature", "both"]
+            },
+            "text": {
+              "description": "What is checked and against what, in plain words.",
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "install": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "description": "One typed step: apt_key, apt_repo, apt_update, apt_install, apt_remove or apt_forget (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "update": {
+          "description": "Run by the Update button: apt_update and apt_install only.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "description": "One typed step: apt_key, apt_repo, apt_update, apt_install, apt_remove or apt_forget (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "remove": {
+          "description": "Run on uninstall: apt_remove and apt_forget only.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "description": "One typed step: apt_key, apt_repo, apt_update, apt_install, apt_remove or apt_forget (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "version": {
+          "description": "A command that prints the installed version; it starts with dpkg-query and names the package.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "native": {
+      "description": "kind: native only: the hosts the steps may contact and the typed steps that install, update and remove the program. See docs/native-entries.md in the Hearth repository.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hosts",
+        "check_url",
+        "integrity",
+        "install",
+        "update",
+        "version",
+        "remove"
+      ],
+      "properties": {
+        "hosts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]*\\.[a-z]{2,}$"
+          }
+        },
+        "check_url": {
+          "description": "An https:// address on one of the hosts; CI requests it.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "text"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "checksum",
+                "signature",
+                "both"
+              ]
+            },
+            "text": {
+              "description": "What is checked and against what, in plain words.",
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "curl",
+              "gpg",
+              "bash",
+              "tar",
+              "unzip",
+              "python3",
+              "git",
+              "tmux"
+            ]
+          }
+        },
+        "install": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "description": "One typed step: fetch_text, fetch, gpg_verify, sha256_json or run (one key per map).",
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "update": {
+          "description": "The same typed steps, run by the app's Update button. They can't use install-only variables.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        },
+        "version": {
+          "description": "A command that prints the installed version; the first word starts with {home}/.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "remove": {
+          "description": "Files and folders removed on uninstall: relative, inside .local/, at least two parts deep.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[.]local(/[A-Za-z0-9._+@-]+){2,}$"
+          }
+        },
+        "service": {
+          "description": "An optional program kept running as the user's service (off unless ticked).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "description",
+            "exec"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "exec": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "default": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service"
+      ],
+      "properties": {
+        "service": {
+          "type": "string"
+        },
+        "port_env": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "health": {
+          "type": "string"
+        },
+        "https": {
+          "enum": [
+            "no",
+            "recommended",
+            "required"
+          ]
+        },
+        "dashboard": {
+          "type": "boolean"
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ram_mb",
+        "data_mb",
+        "architectures"
+      ],
+      "properties": {
+        "ram_mb": {
+          "type": "integer"
+        },
+        "ram_recommended_mb": {
+          "type": "integer"
+        },
+        "data_mb": {
+          "type": "integer"
+        },
+        "architectures": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "amd64",
+              "arm64",
+              "arm"
+            ]
+          }
+        },
+        "gpu": {
+          "enum": [
+            "none",
+            "optional",
+            "recommended",
+            "required"
+          ]
+        },
+        "host_network": {
+          "type": "boolean"
+        }
+      }
+    },
+    "notice": {
+      "type": "string"
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "port",
+          "label"
+        ],
+        "properties": {
+          "env": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "protocol": {
+            "enum": [
+              "tcp",
+              "udp"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "movable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "generate": {
+            "enum": [
+              "password",
+              "hex32"
+            ]
+          },
+          "show_as": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "default"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "choice",
+              "gpu",
+              "switch",
+              "folder",
+              "text"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string"
+          },
+          "default": {
+            "type": "string"
+          },
+          "env": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "help": {
+                  "type": "string"
+                },
+                "needs": {
+                  "enum": [
+                    "dri",
+                    "intel",
+                    "amd",
+                    "nvidia"
+                  ]
+                },
+                "variants": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "env": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "on": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "off": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_dirs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "owner": {
+            "enum": [
+              "root",
+              "user"
+            ]
+          }
+        }
+      }
+    },
+    "pin_reasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "backup_exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "after_install": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "builtin_backup": {
+      "description": "The app's own backup feature, shown after an off-box backup.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps"],
+      "properties": {
+        "steps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "docs": {"type": "string", "pattern": "^https://"}
+      }
+    },
+    "addons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry",
+          "reason"
+        ],
+        "properties": {
+          "entry": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "default": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "also_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "default_user": {
+              "type": "string"
+            },
+            "min_password": {
+              "type": "integer"
+            },
+            "user_env": {
+              "type": "string"
+            },
+            "password_env": {
+              "type": "string"
+            }
+          }
+        },
+        "libraries": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "option": {
+              "type": "string"
+            },
+            "mount": {
+              "type": "string"
+            },
+            "types": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "option",
+            "mount",
+            "types"
+          ]
+        },
+        "needed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "pointer": {
+              "type": "string"
+            },
+            "equals": {}
+          },
+          "required": [
+            "path"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "method": {
+                "enum": [
+                  "GET",
+                  "POST"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "query": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "body": {},
+              "each_library": {
+                "type": "boolean"
+              },
+              "each_model": {
+                "type": "boolean"
+              },
+              "progress": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "path"
+            ]
+          }
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "models": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "choices": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "good_at": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "chat",
+                        "writing",
+                        "reasoning",
+                        "coding",
+                        "vision",
+                        "small"
+                      ]
+                    }
+                  },
+                  "download_mb": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ram_mb": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "recommended": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "download_mb",
+                  "ram_mb"
+                ]
+              }
+            }
+          },
+          "required": [
+            "choices"
+          ]
+        }
+      }
+    }
+  }
+}
